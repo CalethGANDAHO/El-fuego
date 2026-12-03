@@ -21,7 +21,7 @@ export default function Features() {
               <div className="size-12 rounded-2xl bg-secondary flex items-center justify-center text-primary mb-3 shadow-md">
                 <Icon className="size-6" />
               </div>
-              <h3 className="font-serif text-sm font-bold text-white mb-1">{item.title}</h3>
+              <h3 className="font-serif text-sm font-bold text-foreground mb-1">{item.title}</h3>
               <p className="text-[11px] text-muted-foreground leading-relaxed">{item.desc}</p>
             </div>
           );

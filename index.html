@@ -12,6 +12,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
+  <script>
+    // Applique immédiatement le thème sauvegardé (évite un flash Nuit -> Jour au chargement)
+    (function() {
+      try {
+        var saved = localStorage.getItem('fuego_vibe');
+        if (saved === 'day') {
+          document.documentElement.classList.add('day');
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
   <!-- Masquage radical et immédiat des widgets et bannières injectés par Netlify -->
   <style>
     netlify-drawer,

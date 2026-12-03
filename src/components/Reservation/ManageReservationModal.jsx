@@ -52,15 +52,15 @@ export default function ManageReservationModal({ isOpen, onClose }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fade-in">
-      <div className="relative w-full max-w-md overflow-hidden rounded-[2.5rem] border border-border bg-card p-6 sm:p-8 text-white shadow-2xl">
+      <div className="relative w-full max-w-md overflow-hidden rounded-[2.5rem] border border-border bg-card p-6 sm:p-8 text-foreground shadow-2xl">
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 flex size-9 items-center justify-center rounded-full bg-secondary text-muted-foreground hover:text-white"
+          className="absolute top-5 right-5 flex size-9 items-center justify-center rounded-full bg-secondary text-muted-foreground hover:text-foreground"
         >
           <X className="size-5" />
         </button>
 
-        <h3 className="font-serif text-2xl font-bold text-white mb-2">Gérer ma réservation</h3>
+        <h3 className="font-serif text-2xl font-bold text-foreground mb-2">Gérer ma réservation</h3>
         <p className="text-xs text-muted-foreground mb-6">
           Saisissez votre référence (ex : FUEGO-2026-XXXX) pour consulter ou annuler sans frais.
         </p>
@@ -72,7 +72,7 @@ export default function ManageReservationModal({ isOpen, onClose }) {
             placeholder="FUEGO-2026-..."
             value={refInput}
             onChange={e => setRefInput(e.target.value.toUpperCase())}
-            className="flex-1 rounded-2xl border border-border bg-background px-4 py-3 text-sm font-mono text-white focus:border-primary focus:outline-none"
+            className="flex-1 rounded-2xl border border-border bg-background px-4 py-3 text-sm font-mono text-foreground focus:border-primary focus:outline-none"
           />
           <button
             type="submit"
@@ -101,9 +101,9 @@ export default function ManageReservationModal({ isOpen, onClose }) {
               </span>
             </div>
 
-            <div>Client : <strong className="text-white">{reservation.nom}</strong></div>
-            <div>Date : <strong className="text-white">{formatDateFr(reservation.date)}</strong> à <strong>{reservation.heure}</strong></div>
-            <div>Couverts : <strong className="text-white">{reservation.personnes} pers.</strong></div>
+            <div>Client : <strong className="text-foreground">{reservation.nom}</strong></div>
+            <div>Date : <strong className="text-foreground">{formatDateFr(reservation.date)}</strong> à <strong>{reservation.heure}</strong></div>
+            <div>Couverts : <strong className="text-foreground">{reservation.personnes} pers.</strong></div>
 
             {reservation.statut !== 'ANNULE' && (
               <div className="pt-3 border-t border-border/50">

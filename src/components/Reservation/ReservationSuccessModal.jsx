@@ -20,10 +20,10 @@ export default function ReservationSuccessModal({ reservation, onClose, onOpenPa
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fade-in">
-      <div className="relative w-full max-w-lg overflow-hidden rounded-[2.5rem] border border-border bg-card p-8 text-center text-white shadow-2xl">
+      <div className="relative w-full max-w-lg overflow-hidden rounded-[2.5rem] border border-border bg-card p-8 text-center text-foreground shadow-2xl">
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 flex size-9 items-center justify-center rounded-full bg-secondary text-muted-foreground hover:text-white"
+          className="absolute top-5 right-5 flex size-9 items-center justify-center rounded-full bg-secondary text-muted-foreground hover:text-foreground"
         >
           <X className="size-5" />
         </button>
@@ -32,7 +32,7 @@ export default function ReservationSuccessModal({ reservation, onClose, onOpenPa
           <CheckCircle2 className="size-12" />
         </div>
 
-        <h3 className="font-serif text-3xl font-extrabold text-white">Table Confirmée !</h3>
+        <h3 className="font-serif text-3xl font-extrabold text-foreground">Table Confirmée !</h3>
         <p className="mt-2 text-sm text-muted-foreground">
           Votre réservation a été enregistrée avec succès. Voici votre numéro de table :
         </p>
@@ -59,7 +59,7 @@ export default function ReservationSuccessModal({ reservation, onClose, onOpenPa
               onClose();
               onOpenPass();
             }}
-            className="flex items-center justify-center gap-2 w-full rounded-2xl bg-secondary border border-border py-4 text-sm font-bold text-white hover:border-primary"
+            className="flex items-center justify-center gap-2 w-full rounded-2xl bg-secondary border border-border py-4 text-sm font-bold text-foreground hover:border-primary"
           >
             <QrCode className="size-5 text-primary" />
             <span>Afficher mon Pass VIP avec QR Code</span>

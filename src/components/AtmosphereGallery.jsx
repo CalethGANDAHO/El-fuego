@@ -12,7 +12,7 @@ export default function AtmosphereGallery() {
     <section id="galerie" className="relative mx-auto max-w-7xl px-5 py-24 sm:px-8">
       <div className="text-center max-w-3xl mx-auto mb-14">
         <span className="text-xs font-bold uppercase tracking-widest text-primary">L'Atmosphère</span>
-        <h2 className="mt-2 font-serif text-3xl sm:text-5xl font-extrabold text-white">Galerie Ambiance</h2>
+        <h2 className="mt-2 font-serif text-3xl sm:text-5xl font-extrabold text-foreground">Galerie Ambiance</h2>
         <p className="mt-3 text-muted-foreground text-base">
           Terrasse en bois chaleureusement illuminée le soir, salle climatisée et comptoir à cocktails.
         </p>

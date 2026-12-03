@@ -25,7 +25,7 @@ export default function MenuModal({ dish, showPrices = true, onClose, onSelectFo
         </div>
 
         <div className="p-6">
-          <h3 className="font-serif text-2xl font-bold text-white">{dish.name}</h3>
+          <h3 className="font-serif text-2xl font-bold text-foreground">{dish.name}</h3>
           <p className="mt-3 text-sm text-muted-foreground leading-relaxed">{dish.description}</p>
 
           <div className="mt-8 flex gap-3">

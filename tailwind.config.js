@@ -8,29 +8,30 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: '#140d09',
-        foreground: '#fdfaf7',
+        // Couleurs sémantiques branchées sur les variables CSS (mode Nuit / Jour)
+        background: 'rgb(var(--background) / <alpha-value>)',
+        foreground: 'rgb(var(--foreground) / <alpha-value>)',
         primary: {
-          DEFAULT: '#e8480c',
-          foreground: '#ffffff',
+          DEFAULT: 'rgb(var(--primary) / <alpha-value>)',
+          foreground: 'rgb(var(--primary-foreground) / <alpha-value>)',
           hover: '#cf3d07',
         },
         fuego: '#e8480c',
         exotik: '#2b873a',
         gold: '#f59e0b',
         secondary: {
-          DEFAULT: '#221710',
-          foreground: '#f5ebe1',
+          DEFAULT: 'rgb(var(--secondary) / <alpha-value>)',
+          foreground: 'rgb(var(--secondary-foreground) / <alpha-value>)',
         },
         card: {
-          DEFAULT: '#1c130d',
-          foreground: '#fdfaf7',
+          DEFAULT: 'rgb(var(--card) / <alpha-value>)',
+          foreground: 'rgb(var(--card-foreground) / <alpha-value>)',
         },
         muted: {
-          DEFAULT: '#2a1b13',
-          foreground: '#bba798',
+          DEFAULT: 'rgb(var(--muted) / <alpha-value>)',
+          foreground: 'rgb(var(--muted-foreground) / <alpha-value>)',
         },
-        border: '#3a271c',
+        border: 'rgb(var(--border) / <alpha-value>)',
       },
       fontFamily: {
         serif: ['"Playfair Display"', 'Georgia', 'serif'],

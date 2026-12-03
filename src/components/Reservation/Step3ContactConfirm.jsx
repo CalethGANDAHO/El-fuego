@@ -40,19 +40,19 @@ export default function Step3ContactConfirm({ booking, updateField, onSubmit, on
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm">
           <div>
             <span className="text-xs text-muted-foreground block">Date</span>
-            <strong className="text-white">{formatDateFr(booking.date)}</strong>
+            <strong className="text-foreground">{formatDateFr(booking.date)}</strong>
           </div>
           <div>
             <span className="text-xs text-muted-foreground block">Heure</span>
-            <strong className="text-white">{booking.heure}</strong>
+            <strong className="text-foreground">{booking.heure}</strong>
           </div>
           <div>
             <span className="text-xs text-muted-foreground block">Couverts</span>
-            <strong className="text-white">{booking.personnes} personne(s)</strong>
+            <strong className="text-foreground">{booking.personnes} personne(s)</strong>
           </div>
           <div>
             <span className="text-xs text-muted-foreground block">Espace</span>
-            <strong className="text-white">{zoneObj ? zoneObj.name : booking.zone_id}</strong>
+            <strong className="text-foreground">{zoneObj ? zoneObj.name : booking.zone_id}</strong>
           </div>
         </div>
       </div>
@@ -69,7 +69,7 @@ export default function Step3ContactConfirm({ booking, updateField, onSubmit, on
             placeholder="Ex : Boris KOUADIO"
             value={booking.nom}
             onChange={e => updateField('nom', e.target.value)}
-            className="w-full rounded-2xl border border-border bg-card px-5 py-3.5 text-sm text-white focus:border-primary focus:outline-none"
+            className="w-full rounded-2xl border border-border bg-card px-5 py-3.5 text-sm text-foreground focus:border-primary focus:outline-none"
           />
         </div>
 
@@ -78,7 +78,7 @@ export default function Step3ContactConfirm({ booking, updateField, onSubmit, on
             <Phone className="size-4 text-primary" /> Téléphone / WhatsApp béninois *
           </label>
           <div className="flex gap-2">
-            <span className="flex items-center rounded-2xl border border-border bg-secondary px-4 text-sm font-bold text-white">
+            <span className="flex items-center rounded-2xl border border-border bg-secondary px-4 text-sm font-bold text-foreground">
               +229
             </span>
             <input
@@ -87,7 +87,7 @@ export default function Step3ContactConfirm({ booking, updateField, onSubmit, on
               placeholder="Ex : 59 29 02 29"
               value={booking.telephone}
               onChange={e => updateField('telephone', e.target.value)}
-              className="flex-1 rounded-2xl border border-border bg-card px-5 py-3.5 text-sm text-white focus:border-primary focus:outline-none"
+              className="flex-1 rounded-2xl border border-border bg-card px-5 py-3.5 text-sm text-foreground focus:border-primary focus:outline-none"
             />
           </div>
         </div>
@@ -101,7 +101,7 @@ export default function Step3ContactConfirm({ booking, updateField, onSubmit, on
             placeholder="Pour recevoir un double de confirmation"
             value={booking.email}
             onChange={e => updateField('email', e.target.value)}
-            className="w-full rounded-2xl border border-border bg-card px-5 py-3.5 text-sm text-white focus:border-primary focus:outline-none"
+            className="w-full rounded-2xl border border-border bg-card px-5 py-3.5 text-sm text-foreground focus:border-primary focus:outline-none"
           />
         </div>
       </div>
@@ -117,7 +117,7 @@ export default function Step3ContactConfirm({ booking, updateField, onSubmit, on
           type="button"
           onClick={onPrev}
           disabled={submitting}
-          className="rounded-2xl border border-border px-6 py-4 font-semibold text-sm text-muted-foreground hover:text-white"
+          className="rounded-2xl border border-border px-6 py-4 font-semibold text-sm text-muted-foreground hover:text-foreground"
         >
           &larr; Modifier
         </button>

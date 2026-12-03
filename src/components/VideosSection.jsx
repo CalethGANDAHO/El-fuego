@@ -6,7 +6,7 @@ export default function VideosSection() {
     <section id="videos" className="relative mx-auto max-w-7xl px-5 py-24 sm:px-8">
       <div className="text-center max-w-3xl mx-auto mb-14">
         <span className="text-xs font-bold uppercase tracking-widest text-primary">En direct des cuisines</span>
-        <h2 className="mt-2 font-serif text-3xl sm:text-5xl font-extrabold text-white">El Fuego en action</h2>
+        <h2 className="mt-2 font-serif text-3xl sm:text-5xl font-extrabold text-foreground">El Fuego en action</h2>
         <p className="mt-3 text-muted-foreground text-base">
           Admirez la préparation artisanale de nos burgers gourmets et de nos pizzas façonnées à la main.
         </p>
@@ -24,7 +24,7 @@ export default function VideosSection() {
             <source src="/videos/video1.mp4" type="video/mp4" />
           </video>
           <div className="p-5">
-            <h3 className="font-serif text-lg font-bold text-white flex items-center gap-2">
+            <h3 className="font-serif text-lg font-bold text-foreground flex items-center gap-2">
               <Film className="size-4 text-primary" /> Burgers Fondants & Viande Saisie
             </h3>
             <p className="text-xs text-muted-foreground mt-1">
@@ -44,7 +44,7 @@ export default function VideosSection() {
             <source src="/videos/video2.mp4" type="video/mp4" />
           </video>
           <div className="p-5">
-            <h3 className="font-serif text-lg font-bold text-white flex items-center gap-2">
+            <h3 className="font-serif text-lg font-bold text-foreground flex items-center gap-2">
               <Film className="size-4 text-primary" /> Pizzas Façonnées à la Main
             </h3>
             <p className="text-xs text-muted-foreground mt-1">

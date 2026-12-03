@@ -6,19 +6,19 @@
   --font-display-family: "Playfair Display", Georgia, serif;
   --font-body-family: "Poppins", ui-sans-serif, system-ui, sans-serif;
   --radius: 1rem;
-  
-  /* Thème Nuit (Dark Lounge) par défaut */
-  --background: #140d09;
-  --foreground: #fdfaf7;
-  --card: #1c130d;
-  --card-foreground: #fdfaf7;
-  --primary: #e8480c;
-  --primary-foreground: #ffffff;
-  --secondary: #221710;
-  --secondary-foreground: #f5ebe1;
-  --muted: #2a1b13;
-  --muted-foreground: #bba798;
-  --border: #3a271c;
+
+  /* Thème Nuit (Dark Lounge) par défaut — canaux RGB pour compatibilité Tailwind (opacités) */
+  --background: 20 13 9;          /* #140d09 */
+  --foreground: 253 250 247;      /* #fdfaf7 */
+  --card: 28 19 13;               /* #1c130d */
+  --card-foreground: 253 250 247; /* #fdfaf7 */
+  --primary: 232 72 12;           /* #e8480c */
+  --primary-foreground: 255 255 255;
+  --secondary: 34 23 16;          /* #221710 */
+  --secondary-foreground: 245 235 225;
+  --muted: 42 27 19;              /* #2a1b13 */
+  --muted-foreground: 187 167 152;/* #bba798 */
+  --border: 58 39 28;             /* #3a271c */
   --fuego: #e8480c;
   --exotik: #2b873a;
   --gold: #f59e0b;
@@ -30,15 +30,15 @@
 
 /* Thème Jour (Day Mode Solaire & Chaleureux) */
 html.day {
-  --background: #fcf8f4;
-  --foreground: #1c130d;
-  --card: #ffffff;
-  --card-foreground: #1c130d;
-  --secondary: #f5eae0;
-  --secondary-foreground: #221710;
-  --muted: #ede1d4;
-  --muted-foreground: #766355;
-  --border: #e5d4c5;
+  --background: 252 248 244;      /* #fcf8f4 */
+  --foreground: 28 19 13;         /* #1c130d */
+  --card: 255 255 255;            /* #ffffff */
+  --card-foreground: 28 19 13;    /* #1c130d */
+  --secondary: 245 234 224;       /* #f5eae0 */
+  --secondary-foreground: 34 23 16;
+  --muted: 237 225 212;           /* #ede1d4 */
+  --muted-foreground: 118 99 85;  /* #766355 */
+  --border: 229 212 197;          /* #e5d4c5 */
   --glass: rgba(255, 255, 255, 0.88);
   --glass-border: rgba(232, 72, 12, 0.22);
   --shadow-soft: 0 20px 50px -20px rgba(36, 26, 20, 0.15);
@@ -46,8 +46,8 @@ html.day {
 
 body {
   font-family: var(--font-body-family);
-  background-color: var(--background);
-  color: var(--foreground);
+  background-color: rgb(var(--background));
+  color: rgb(var(--foreground));
   overflow-x: hidden;
   transition: background-color 0.4s var(--ease-lux), color 0.4s var(--ease-lux);
 }
