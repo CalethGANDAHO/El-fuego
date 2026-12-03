@@ -59,7 +59,7 @@ export default function Menu({ onSelectDishForReservation }) {
               maxTilt={10}
               className="glass group cursor-pointer overflow-hidden rounded-2xl border border-border/80 hover:border-primary/60 transition-colors h-full flex flex-col"
             >
-              <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-secondary [transform-style:preserve-3d]">
+              <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-secondary [transform-style:preserve-3d]">
                 <img
                   src={dish.image || '/images/flyer.jpg'}
                   alt={dish.name}
@@ -77,16 +77,16 @@ export default function Menu({ onSelectDishForReservation }) {
                   </span>
                 )}
               </div>
-              <div className="p-5 flex-1 flex flex-col justify-between [transform-style:preserve-3d]">
+              <div className="p-4 flex-1 flex flex-col justify-between [transform-style:preserve-3d]">
                 <div>
                   <h3 className="font-serif text-lg font-bold text-foreground group-hover:text-primary transition-colors [transform:translateZ(15px)]">
                     {dish.name}
                   </h3>
-                  <p className="mt-1.5 text-xs text-muted-foreground line-clamp-2 [transform:translateZ(10px)]">
+                  <p className="mt-1.5 min-h-[2rem] text-xs text-muted-foreground line-clamp-2 [transform:translateZ(10px)]">
                     {dish.description}
                   </p>
                 </div>
-                <div className="mt-4 pt-3 border-t border-border/60 flex items-center justify-between text-xs font-bold text-primary [transform:translateZ(15px)]">
+                <div className="mt-3 pt-3 border-t border-border/60 flex items-center justify-between text-xs font-bold text-primary [transform:translateZ(15px)]">
                   <span>{t('menuDetailsBtn')}</span>
                   <span className="group-hover:translate-x-1 transition-transform">&rarr;</span>
                 </div>
