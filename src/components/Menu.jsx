@@ -54,12 +54,12 @@ export default function Menu({ onSelectDishForReservation }) {
       {/* Grille des Plats avec Effet 3D Tilt */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
         {filtered.map(dish => (
-          <div key={dish.id} onClick={() => setSelectedDish(dish)}>
+          <div key={dish.id} onClick={() => setSelectedDish(dish)} className="h-full">
             <TiltCard
               maxTilt={10}
               className="glass group cursor-pointer overflow-hidden rounded-2xl border border-border/80 hover:border-primary/60 transition-colors h-full flex flex-col"
             >
-              <div className="relative aspect-4/3 w-full overflow-hidden bg-secondary [transform-style:preserve-3d]">
+              <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-secondary [transform-style:preserve-3d]">
                 <img
                   src={dish.image || '/images/flyer.jpg'}
                   alt={dish.name}
