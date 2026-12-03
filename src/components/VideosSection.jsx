@@ -1,25 +1,38 @@
 import React, { useState, useEffect } from 'react';
-import { Play, X } from 'lucide-react';
+import { Play, X, ChevronDown, ChevronUp } from 'lucide-react';
 import InstagramIcon from './icons/InstagramIcon';
 import { useLanguage } from '../context/LanguageContext';
 import { useSiteContent } from '../context/SiteContentContext';
 
 /**
- * Mur de Reels (format vertical 9/16) : seules les vidéos marquées « visible »
- * par le gérant sont affichées. Les vidéos ne se chargent qu'au clic : le
- * parcours utilisateur reste court et la bande passante n'est consommée que si
- * le visiteur regarde une vidéo.
+ * Mur de Reels (format vertical 9/16).
+ * Par défaut, seules les vidéos activées par le gérant sont affichées.
+ * Le bouton « Voir plus » révèle tout le catalogue, « Voir moins » referme.
+ * Les vidéos ne se chargent qu'au clic : le parcours utilisateur reste court
+ * et la bande passante n'est consommée que si le visiteur regarde une vidéo.
  */
 export default function VideosSection() {
   const { t } = useLanguage();
   const { settings } = useSiteContent();
   const instagramUrl = settings?.contact?.instagramUrl || 'https://instagram.com';
 
-  // Catalogue complet géré par le gérant ; on n'affiche que les vidéos activées
-  const VIDEOS = (settings?.videos || []).filter((video) => video.visible);
+  // Catalogue complet ; par défaut on n'affiche que la sélection du gérant
+  const allVideos = settings?.videos || [];
+  const curatedVideos = allVideos.filter((video) => video.visible);
+  const hasMore = allVideos.length > curatedVideos.length;
+
+  // Affiche tout le catalogue ou seulement la sélection du gérant
+  const [showAll, setShowAll] = useState(false);
+  const displayedVideos = showAll ? allVideos : curatedVideos;
 
   // Index de la vidéo ouverte dans la fenêtre, ou null si fermée
   const [activeVideo, setActiveVideo] = useState(null);
+
+  // Bascule la liste complète et referme la fenêtre pour éviter tout décalage
+  const toggleShowAll = () => {
+    setActiveVideo(null);
+    setShowAll((value) => !value);
+  };
 
   // Fermeture de la fenêtre vidéo : touche Échap + blocage du défilement de fond
   useEffect(() => {
@@ -48,7 +61,7 @@ export default function VideosSection() {
 
       {/* Carrousel horizontal « mur de Reels » : défilement par cartes, vidéo lancée uniquement au clic */}
       <div className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:gap-5 sm:px-0">
-        {VIDEOS.map((video, index) => (
+        {displayedVideos.map((video, index) => (
           <button
             key={video.src}
             type="button"
@@ -83,8 +96,20 @@ export default function VideosSection() {
         ))}
       </div>
 
-      {/* Renvoi vers la collection complète sur Instagram : le site ne s'allonge pas */}
-      <div className="mt-10 flex justify-center">
+      {/* Actions : révéler tout le catalogue + renvoi vers Instagram */}
+      <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+        {hasMore && (
+          <button
+            type="button"
+            onClick={toggleShowAll}
+            aria-expanded={showAll}
+            className="inline-flex items-center gap-2 rounded-full border border-primary px-6 py-3 text-sm font-bold text-primary transition duration-300 hover:bg-primary/10"
+          >
+            {showAll ? <ChevronUp className="size-4" /> : <ChevronDown className="size-4" />}
+            <span>{showAll ? t('videosShowLess') : t('videosMore')}</span>
+          </button>
+        )}
+
         <a
           href={instagramUrl}
           target="_blank"
@@ -92,7 +117,7 @@ export default function VideosSection() {
           className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold text-white shadow-lg shadow-primary/30 transition duration-300 hover:scale-[1.03]"
         >
           <InstagramIcon className="size-4" />
-          <span>{t('videosMore')}</span>
+          <span>{t('videosInstagram')}</span>
         </a>
       </div>
 
@@ -101,7 +126,7 @@ export default function VideosSection() {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={VIDEOS[activeVideo].title}
+          aria-label={displayedVideos[activeVideo].title}
           onClick={() => setActiveVideo(null)}
           className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
         >
@@ -116,8 +141,8 @@ export default function VideosSection() {
 
           <div className="relative w-full max-w-[420px]" onClick={(event) => event.stopPropagation()}>
             <video
-              key={VIDEOS[activeVideo].src}
-              src={VIDEOS[activeVideo].src}
+              key={displayedVideos[activeVideo].src}
+              src={displayedVideos[activeVideo].src}
               controls
               autoPlay
               playsInline
