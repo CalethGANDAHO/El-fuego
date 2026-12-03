@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mail } from 'lucide-react';
+import { Mail, Sparkles } from 'lucide-react';
 import InstagramIcon from './icons/InstagramIcon';
 import { useLanguage } from '../context/LanguageContext';
 import { useSiteContent } from '../context/SiteContentContext';
@@ -49,6 +49,27 @@ export default function Footer() {
         <p className="text-[11px] text-muted-foreground/80">
           &copy; {new Date().getFullYear()} {identity.name}. {t('footerRights')}
         </p>
+
+        {/* Signature de l'agence ayant réalisé le site */}
+        <div className="mt-5 pt-4 border-t border-border/60 flex flex-col items-center gap-1">
+          <a
+            href="https://famous-cascaron-9a1fc6.netlify.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Découvrir le prospectus d'El-Sabaoth Digital Solutions, réalisé par Caleth et El-Schamma"
+            className="inline-flex flex-col items-center gap-1 text-[11px] text-muted-foreground hover:text-primary transition-colors"
+            title="Découvrir le prospectus El-Sabaoth Digital Solutions"
+          >
+            <span className="inline-flex items-center gap-1.5">
+              <Sparkles className="size-3" />
+              <span>{t('footerCredit')}</span>
+              <span className="font-semibold text-foreground">El-Sabaoth Digital Solutions</span>
+            </span>
+            <span className="text-[10px] text-muted-foreground/70">
+              C. &amp; E.-S. · Cotonou, Bénin
+            </span>
+          </a>
+        </div>
       </div>
     </footer>
   );

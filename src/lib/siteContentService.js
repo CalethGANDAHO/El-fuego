@@ -2,6 +2,7 @@ import { supabase, isSupabaseConfigured } from './supabase';
 import { RESTAURANT_CONFIG } from '../data/restaurant.config';
 import { menuDishes } from '../data/menuData';
 import { galleryImages } from '../data/galleryData';
+import { videoCatalog } from '../data/videosData';
 
 const SETTINGS_STORAGE_KEY = 'elfuego_site_settings_v1';
 const MENU_STORAGE_KEY = 'elfuego_menu_items_v1';
@@ -34,7 +35,8 @@ export const DEFAULT_SITE_SETTINGS = {
     phoneFormatted: RESTAURANT_CONFIG.contact.phoneFormatted,
     whatsappNumber: RESTAURANT_CONFIG.contact.whatsappNumber,
     instagram: RESTAURANT_CONFIG.contact.instagram,
-    instagramUrl: 'https://instagram.com',
+    // Lien direct vers le profil Instagram réel (déduit du pseudo configuré)
+    instagramUrl: `https://instagram.com/${RESTAURANT_CONFIG.contact.instagram.replace('@', '')}`,
     mapsUrl: RESTAURANT_CONFIG.contact.mapsUrl
   },
   hours: {
@@ -53,7 +55,9 @@ export const DEFAULT_SITE_SETTINGS = {
       "Restaurant, pizzeria, bar à cocktails et comptoir de fruits frais d'exception à Akpakpa, Cotonou. Savourez nos créations sur place, à emporter ou en livraison rapide.",
     showPrices: true
   },
-  gallery: galleryImages
+  gallery: galleryImages,
+  // Catalogue complet des vidéos : le gérant choisit lesquelles afficher
+  videos: videoCatalog
 };
 
 const EXTRA_ORDER_ITEMS = [
@@ -98,7 +102,9 @@ function mergeSettings(base, override) {
     contact: { ...base.contact, ...(override.contact || {}) },
     hours: { ...base.hours, ...(override.hours || {}) },
     hero: { ...base.hero, ...(override.hero || {}) },
-    gallery: Array.isArray(override.gallery) ? override.gallery : base.gallery
+    gallery: Array.isArray(override.gallery) ? override.gallery : base.gallery,
+    // Le gérant peut activer/désactiver chaque vidéo : on conserve le catalogue complet
+    videos: Array.isArray(override.videos) ? override.videos : base.videos
   };
 }
 

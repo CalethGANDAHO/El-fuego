@@ -1,15 +1,17 @@
 import React, { useState } from 'react';
-import { UtensilsCrossed, Phone, Image as ImageIcon, CalendarCheck, AlertTriangle } from 'lucide-react';
+import { UtensilsCrossed, Phone, Image as ImageIcon, CalendarCheck, AlertTriangle, Video } from 'lucide-react';
 import { isSupabaseConfigured } from '../../lib/supabase';
 import MenuManagerTab from './MenuManagerTab';
 import ContactsHoursTab from './ContactsHoursTab';
 import HeroGalleryTab from './HeroGalleryTab';
 import ReservationsTab from './ReservationsTab';
+import VideosManagerTab from './VideosManagerTab';
 
 const TABS = [
   { id: 'menu', label: 'Menu & Prix', icon: UtensilsCrossed },
   { id: 'contacts', label: 'Contacts, Mails & Horaires', icon: Phone },
   { id: 'accueil', label: 'Accueil & Images', icon: ImageIcon },
+  { id: 'videos', label: 'Vidéos', icon: Video },
   { id: 'reservations', label: 'Réservations VIP', icon: CalendarCheck }
 ];
 
@@ -60,6 +62,7 @@ export default function AdminDashboardView() {
       {activeTab === 'menu' && <MenuManagerTab />}
       {activeTab === 'contacts' && <ContactsHoursTab />}
       {activeTab === 'accueil' && <HeroGalleryTab />}
+      {activeTab === 'videos' && <VideosManagerTab />}
       {activeTab === 'reservations' && <ReservationsTab />}
     </div>
   );

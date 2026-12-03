@@ -92,8 +92,22 @@ export const TRANSLATIONS = {
     locGpsBtn: "Itinéraire GPS",
     locWaBtn: "WhatsApp Direct",
 
+    // Vidéos
+    videosEyebrow: "En direct de chez El Fuego",
+    videosTitle: "Notre univers en vidéo",
+    videosDesc: "Grillades au feu de bois, cocktails signature et ambiances de soirée : découvrez El Fuego avant même votre première visite.",
+    videosMore: "Voir plus de vidéos",
+    videosClose: "Fermer la vidéo",
+    video1Title: "Burgers fondants",
+    video2Title: "Pizzas maison",
+    video3Title: "Grillades au feu de bois",
+    video4Title: "Cocktails signature",
+    video5Title: "Le cadre & l'ambiance",
+    video6Title: "Soirées Chill & Groove",
+
     // Footer
-    footerRights: "Tous droits réservés. Conçu avec amour à Cotonou."
+    footerRights: "Tous droits réservés. Conçu avec amour à Cotonou.",
+    footerCredit: "Site réalisé par"
   },
 
   en: {
@@ -181,8 +195,22 @@ export const TRANSLATIONS = {
     locGpsBtn: "GPS Directions",
     locWaBtn: "Direct WhatsApp",
 
+    // Videos
+    videosEyebrow: "Live from El Fuego",
+    videosTitle: "Our world on video",
+    videosDesc: "Wood-fired grills, signature cocktails and evening vibes: discover El Fuego before your very first visit.",
+    videosMore: "See more videos",
+    videosClose: "Close video",
+    video1Title: "Melting burgers",
+    video2Title: "Homemade pizzas",
+    video3Title: "Wood-fired grills",
+    video4Title: "Signature cocktails",
+    video5Title: "The place & the vibe",
+    video6Title: "Chill & Groove nights",
+
     // Footer
-    footerRights: "All rights reserved. Crafted with love in Cotonou."
+    footerRights: "All rights reserved. Crafted with love in Cotonou.",
+    footerCredit: "Website by"
   },
 
   yo: {
@@ -270,8 +298,22 @@ export const TRANSLATIONS = {
     locGpsBtn: "Ọ̀nà GPS",
     locWaBtn: "WhatsApp Tààrà",
 
+    // Àwọn Fídíò
+    videosEyebrow: "Tààrà láti El Fuego",
+    videosTitle: "Àgbáyé wa nínú fídíò",
+    videosDesc: "Ẹran yíyan lórí iná, ohun mímu àtàtà àti ìgbádùn alẹ́: ṣàwárí El Fuego kí o tó wá.",
+    videosMore: "Wo àwọn fídíò míì",
+    videosClose: "Pa fídíò",
+    video1Title: "Burger dídùn",
+    video2Title: "Pizza ilé",
+    video3Title: "Ẹran yíyan lórí iná",
+    video4Title: "Ohun mímu àtàtà",
+    video5Title: "Ibùdó & ìgbádùn",
+    video6Title: "Alẹ́ Chill & Groove",
+
     // Footer
-    footerRights: "Gbogbo ẹ̀tọ́ wà ní ìpamọ́. A ṣe é pẹ̀lú ìfẹ́ ní Cotonou."
+    footerRights: "Gbogbo ẹ̀tọ́ wà ní ìpamọ́. A ṣe é pẹ̀lú ìfẹ́ ní Cotonou.",
+    footerCredit: "A ṣe ayélujára yìí nípasẹ̀"
   }
 };
 

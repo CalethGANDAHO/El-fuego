@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React from 'react';
 import { CalendarCheck, ShoppingBag, PhoneCall, Star } from 'lucide-react';
 import { useVibe } from '../context/VibeContext';
 import { useLanguage } from '../context/LanguageContext';
@@ -9,8 +9,6 @@ export default function Hero() {
   const { isOpen, statusText } = useVibe();
   const { language, t } = useLanguage();
   const { settings } = useSiteContent();
-  const heroRef = useRef(null);
-
   const hero = settings.hero;
   const isCustomTitle1 = hero.titlePart1 !== DEFAULT_SITE_SETTINGS.hero.titlePart1;
   const isCustomTitle2 = hero.titlePart2 !== DEFAULT_SITE_SETTINGS.hero.titlePart2;
@@ -21,40 +19,6 @@ export default function Hero() {
   const title2 = language === 'fr' || isCustomTitle2 ? hero.titlePart2 : t('heroTitlePart2');
   const subtitle = language === 'fr' || isCustomSubtitle ? hero.subtitle : t('heroSubtitle');
   const googleScore = language === 'fr' || isCustomScore ? hero.googleScoreText : t('heroGoogleReviews');
-
-  // État de parallaxe 3D interactive au mouvement de souris
-  const [tiltStyle, setTiltStyle] = useState({
-    transform: 'perspective(1200px) scale(1.06) rotateX(0deg) rotateY(0deg) translate3d(0, 0, 0)',
-    transition: 'transform 0.4s ease-out'
-  });
-
-  const handleMouseMove = (e) => {
-    if (!heroRef.current) return;
-    const rect = heroRef.current.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-
-    // Déplacement 3D fluide et subtil opposé au regard
-    const rotateX = ((y - centerY) / centerY) * -4;
-    const rotateY = ((x - centerX) / centerX) * 4;
-    const translateX = ((x - centerX) / centerX) * -15;
-    const translateY = ((y - centerY) / centerY) * -15;
-
-    setTiltStyle({
-      transform: `perspective(1200px) scale(1.08) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translate3d(${translateX.toFixed(1)}px, ${translateY.toFixed(1)}px, 20px)`,
-      transition: 'transform 0.08s ease-out'
-    });
-  };
-
-  const handleMouseLeave = () => {
-    setTiltStyle({
-      transform: 'perspective(1200px) scale(1.06) rotateX(0deg) rotateY(0deg) translate3d(0, 0, 0)',
-      transition: 'transform 0.8s cubic-bezier(0.16, 1, 0.3, 1)'
-    });
-  };
 
   // Particules d'étincelles légères et fluides
   const embers = [
@@ -69,14 +33,11 @@ export default function Hero() {
   return (
     <section
       id="top"
-      ref={heroRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
       className="relative min-h-[85vh] flex items-center justify-center overflow-hidden preserve-3d"
     >
-      {/* Photo d'arrière-plan avec effet 3D vivant (Parallaxe interactif + respiration cinématique) */}
+      {/* Photo d'arrière-plan nette avec un léger mouvement automatique */}
       <div className="absolute inset-0 z-0 overflow-hidden">
-        <div style={tiltStyle} className="h-full w-full will-change-transform hero-3d-living">
+        <div className="h-full w-full will-change-transform hero-3d-living">
           <img
             src={hero.image || '/images/facade_jeep.jpg'}
             alt="Façade El Fuego et terrasse extérieure à Cotonou"
