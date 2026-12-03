@@ -1,15 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { ShoppingBag, Plus, Minus, Send, PhoneCall } from 'lucide-react';
-import { RESTAURANT_CONFIG } from '../data/restaurant.config';
 import { useLanguage } from '../context/LanguageContext';
-
-const ORDER_ITEMS = [
-  { category: "Grillades", items: ["Poisson braisé", "Poisson & légumes sautés", "Demi-poulet rôti", "Ailes de poulet épicées"] },
-  { category: "Salades", items: ["Salade au saumon fumé", "Salade fraîcheur méditerranéenne", "Salade César", "Salade avocat crevettes"] },
-  { category: "Pizzas Artisanales", items: ["Pizza El Fuego", "Margherita classique", "Quatre fromages", "Quatre saisons", "Reine", "Fruits de mer"] },
-  { category: "Fruits & Desserts", items: ["Brochettes de fruits nappées", "Salade de fruits Exoti’K", "Gâteau sculpté de fruits", "Assiette dégustation"] },
-  { category: "Cocktails & Boissons", items: ["Cocktail Arc-en-Ciel", "Blue Lagoon Exotique", "Purple Velvet", "Bière fraîche", "Jus naturel pressé"] }
-];
+import { useSiteContent } from '../context/SiteContentContext';
 
 export default function OrderSection() {
   const [quantities, setQuantities] = useState({});
@@ -19,6 +11,22 @@ export default function OrderSection() {
   const [adresse, setAdresse] = useState("");
   const [notes, setNotes] = useState("");
   const { t } = useLanguage();
+  const { menuItems, menuCategories, settings } = useSiteContent();
+
+  const showPrices = settings.hero?.showPrices !== false;
+
+  const orderGroups = useMemo(() => {
+    const orderable = menuItems.filter(
+      item => item.available !== false && item.show_in_order !== false
+    );
+    return menuCategories
+      .filter(cat => cat.id !== 'all')
+      .map(cat => ({
+        category: cat.label,
+        items: orderable.filter(item => item.category === cat.id)
+      }))
+      .filter(grp => grp.items.length > 0);
+  }, [menuItems, menuCategories]);
 
   const updateQuantity = (item, delta) => {
     setQuantities(prev => {
@@ -53,7 +61,7 @@ export default function OrderSection() {
       `━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
       `Merci de me confirmer le montant et le délai estimé !`;
 
-    const url = `https://wa.me/${RESTAURANT_CONFIG.contact.whatsappNumber}?text=${encodeURIComponent(message)}`;
+    const url = `https://wa.me/${settings.contact.whatsappNumber}?text=${encodeURIComponent(message)}`;
     window.open(url, '_blank');
   };
 
@@ -75,27 +83,32 @@ export default function OrderSection() {
           </h3>
 
           <div className="space-y-6 max-h-[500px] overflow-y-auto pr-2 no-scrollbar">
-            {ORDER_ITEMS.map((grp, idx) => (
+            {orderGroups.map((grp, idx) => (
               <div key={idx}>
                 <h4 className="text-xs font-bold uppercase tracking-wider text-gold mb-3">{grp.category}</h4>
                 <div className="space-y-2">
                   {grp.items.map(item => (
-                    <div key={item} className="flex items-center justify-between p-3 rounded-xl bg-background/50 border border-border/60">
-                      <span className="text-sm text-foreground font-medium">{item}</span>
-                      <div className="flex items-center gap-3">
+                    <div key={item.id} className="flex items-center justify-between gap-3 p-3 rounded-xl bg-background/50 border border-border/60">
+                      <div className="min-w-0">
+                        <span className="text-sm text-foreground font-medium block truncate">{item.name}</span>
+                        {showPrices && item.price && (
+                          <span className="text-[11px] font-semibold text-primary">{item.price}</span>
+                        )}
+                      </div>
+                      <div className="flex items-center gap-3 shrink-0">
                         <button
                           type="button"
-                          onClick={() => updateQuantity(item, -1)}
+                          onClick={() => updateQuantity(item.name, -1)}
                           className="size-7 rounded-full bg-secondary border border-border flex items-center justify-center text-foreground hover:border-primary"
                         >
                           <Minus className="size-3.5" />
                         </button>
                         <span className="w-5 text-center text-sm font-bold text-primary">
-                          {quantities[item] || 0}
+                          {quantities[item.name] || 0}
                         </span>
                         <button
                           type="button"
-                          onClick={() => updateQuantity(item, 1)}
+                          onClick={() => updateQuantity(item.name, 1)}
                           className="size-7 rounded-full bg-secondary border border-border flex items-center justify-center text-foreground hover:border-primary"
                         >
                           <Plus className="size-3.5" />
@@ -213,7 +226,7 @@ export default function OrderSection() {
 
           <div className="mt-4 pt-4 border-t border-border text-center">
             <a
-              href={`tel:${RESTAURANT_CONFIG.contact.phoneFormatted}`}
+              href={`tel:${settings.contact.phoneFormatted}`}
               className="inline-flex items-center gap-2 text-xs text-muted-foreground hover:text-foreground"
             >
               <PhoneCall className="size-3.5 text-primary" /> {t('orderCallAlt')}

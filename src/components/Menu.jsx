@@ -1,17 +1,28 @@
 import React, { useState } from 'react';
-import { menuCategories, menuDishes } from '../data/menuData';
 import MenuModal from './MenuModal';
 import TiltCard from './common/TiltCard';
 import { useLanguage } from '../context/LanguageContext';
+import { useSiteContent } from '../context/SiteContentContext';
 
 export default function Menu({ onSelectDishForReservation }) {
   const [activeCategory, setActiveCategory] = useState("all");
   const [selectedDish, setSelectedDish] = useState(null);
   const { t } = useLanguage();
+  const { menuItems, menuCategories, settings } = useSiteContent();
 
-  const filtered = menuDishes.filter(
+  const visibleDishes = menuItems.filter(
+    dish => dish.available !== false && dish.show_in_menu !== false
+  );
+
+  const visibleCategories = menuCategories.filter(
+    cat => cat.id === "all" || visibleDishes.some(d => d.category === cat.id)
+  );
+
+  const filtered = visibleDishes.filter(
     dish => activeCategory === "all" || dish.category === activeCategory
   );
+
+  const showPrices = settings.hero?.showPrices !== false;
 
   return (
     <section id="menu" className="relative mx-auto max-w-7xl px-5 py-24 sm:px-8">
@@ -24,7 +35,7 @@ export default function Menu({ onSelectDishForReservation }) {
 
         {/* Catégories / Onglets */}
         <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5">
-          {menuCategories.map(cat => (
+          {visibleCategories.map(cat => (
             <button
               key={cat.id}
               onClick={() => setActiveCategory(cat.id)}
@@ -50,14 +61,16 @@ export default function Menu({ onSelectDishForReservation }) {
             >
               <div className="relative aspect-4/3 w-full overflow-hidden bg-secondary [transform-style:preserve-3d]">
                 <img
-                  src={dish.image}
+                  src={dish.image || '/images/flyer.jpg'}
                   alt={dish.name}
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
                   loading="lazy"
                 />
-                <span className="absolute bottom-3 right-3 rounded-full bg-black/75 px-3 py-1 text-xs font-bold text-white backdrop-blur-md shadow-lg [transform:translateZ(25px)]">
-                  {dish.price}
-                </span>
+                {showPrices && dish.price && (
+                  <span className="absolute bottom-3 right-3 rounded-full bg-black/75 px-3 py-1 text-xs font-bold text-white backdrop-blur-md shadow-lg [transform:translateZ(25px)]">
+                    {dish.price}
+                  </span>
+                )}
                 {dish.badge && (
                   <span className="absolute top-3 left-3 rounded-full bg-primary px-3 py-1 text-[10px] font-extrabold uppercase text-white shadow-lg [transform:translateZ(30px)]">
                     {dish.badge}
@@ -86,6 +99,7 @@ export default function Menu({ onSelectDishForReservation }) {
       {/* Modale d'ingrédients */}
       <MenuModal
         dish={selectedDish}
+        showPrices={showPrices}
         onClose={() => setSelectedDish(null)}
         onSelectForReservation={onSelectDishForReservation}
       />

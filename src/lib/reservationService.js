@@ -1,5 +1,6 @@
 import { supabase, isSupabaseConfigured } from './supabase';
 import { RESTAURANT_CONFIG } from '../data/restaurant.config';
+import { getLocalSettings } from './siteContentService';
 
 export const SLOTS = RESTAURANT_CONFIG.slots;
 export const OCCASIONS = RESTAURANT_CONFIG.occasions;
@@ -131,6 +132,24 @@ export async function cancelReservation(reference) {
   return true;
 }
 
+export async function updateReservationStatus(reference, statut) {
+  if (!reference) return false;
+  const cleanRef = reference.trim().toUpperCase();
+
+  if (isSupabaseConfigured && supabase) {
+    const { error } = await supabase
+      .from('reservations')
+      .update({ statut })
+      .eq('reference', cleanRef);
+    if (error) throw new Error(error.message || 'Erreur lors de la mise à jour.');
+  }
+
+  const list = getLocalReservations();
+  const updated = list.map(r => (r.reference.toUpperCase() === cleanRef ? { ...r, statut } : r));
+  saveLocalReservations(updated);
+  return true;
+}
+
 export async function getAllReservations() {
   if (isSupabaseConfigured) {
     try {
@@ -145,7 +164,9 @@ export async function getAllReservations() {
 }
 
 export function generateWhatsAppConfirmationLink(reservation) {
-  const phone = RESTAURANT_CONFIG.contact.whatsappNumber;
+  const settings = getLocalSettings();
+  const phone = settings.contact?.whatsappNumber || RESTAURANT_CONFIG.contact.whatsappNumber;
+  const address = settings.identity?.address || RESTAURANT_CONFIG.identity.address;
 
   const msg = `🔥 *EL FUEGO & EXOTI’K — DEMANDE DE RÉSERVATION*\n` +
     `━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
@@ -160,7 +181,7 @@ export function generateWhatsAppConfirmationLink(reservation) {
     (reservation.demandes_speciales ? `📝 *Précisions :* ${reservation.demandes_speciales}\n` : '') +
     `\n━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
     `⏰ *Table retenue 15 minutes.*\n` +
-    `📍 Rue 1368, Akpakpa, carrefour Le Bélier, Cotonou\n` +
+    `📍 ${address}\n` +
     `━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
     `Merci de me confirmer la prise en compte de ma table !`;
 
@@ -168,7 +189,8 @@ export function generateWhatsAppConfirmationLink(reservation) {
 }
 
 export function generateWhatsAppFallbackLink() {
-  const phone = RESTAURANT_CONFIG.contact.whatsappNumber;
-  const msg = "Bonjour El Fuego & Exoti'K, j'aimerais réserver une table.";
+  const settings = getLocalSettings();
+  const phone = settings.contact?.whatsappNumber || RESTAURANT_CONFIG.contact.whatsappNumber;
+  const msg = `Bonjour ${settings.identity?.name || "El Fuego & Exoti'K"}, j'aimerais réserver une table.`;
   return `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
 }

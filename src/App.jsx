@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { VibeProvider } from './context/VibeContext';
 import { LanguageProvider } from './context/LanguageContext';
+import { SiteContentProvider } from './context/SiteContentContext';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import TwoBrands from './components/TwoBrands';
@@ -29,8 +30,9 @@ export default function App() {
 
   return (
     <LanguageProvider>
-      <VibeProvider>
-        <div className="min-h-screen overflow-x-hidden bg-background text-foreground transition-colors duration-400">
+      <SiteContentProvider>
+        <VibeProvider>
+          <div className="min-h-screen overflow-x-hidden bg-background text-foreground transition-colors duration-400">
           {/* Navigation avec Mode Jour/Nuit & Multilingue (FR, EN, YO) */}
           <Navbar onOpenAdmin={() => setIsAdminOpen(true)} />
 
@@ -77,8 +79,9 @@ export default function App() {
 
           {/* Modale d'administration restaurateur protégée */}
           <AdminModal isOpen={isAdminOpen} onClose={() => setIsAdminOpen(false)} />
-        </div>
-      </VibeProvider>
+          </div>
+        </VibeProvider>
+      </SiteContentProvider>
     </LanguageProvider>
   );
 }

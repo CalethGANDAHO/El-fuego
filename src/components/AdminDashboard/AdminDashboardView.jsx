@@ -1,113 +1,66 @@
-import React, { useState, useEffect } from 'react';
-import { getAllReservations } from '../../lib/reservationService';
-import { exportReservationsToExcel } from '../../lib/exportExcel';
-import { Download, RefreshCw } from 'lucide-react';
-import { formatDateFr } from '../../lib/utils';
+import React, { useState } from 'react';
+import { UtensilsCrossed, Phone, Image as ImageIcon, CalendarCheck, AlertTriangle } from 'lucide-react';
+import { isSupabaseConfigured } from '../../lib/supabase';
+import MenuManagerTab from './MenuManagerTab';
+import ContactsHoursTab from './ContactsHoursTab';
+import HeroGalleryTab from './HeroGalleryTab';
+import ReservationsTab from './ReservationsTab';
+
+const TABS = [
+  { id: 'menu', label: 'Menu & Prix', icon: UtensilsCrossed },
+  { id: 'contacts', label: 'Contacts, Mails & Horaires', icon: Phone },
+  { id: 'accueil', label: 'Accueil & Images', icon: ImageIcon },
+  { id: 'reservations', label: 'Réservations VIP', icon: CalendarCheck }
+];
 
 export default function AdminDashboardView() {
-  const [reservations, setReservations] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  const loadData = async () => {
-    setLoading(true);
-    try {
-      const data = await getAllReservations();
-      setReservations(data);
-    } catch (e) {
-      console.error(e);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    loadData();
-  }, []);
-
-  const totalGuests = reservations.reduce((acc, r) => acc + (r.personnes || 0), 0);
+  const [activeTab, setActiveTab] = useState('menu');
 
   return (
     <div className="space-y-6">
-      {/* Statistiques Rapides */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-        <div className="rounded-2xl border border-border bg-card p-4">
-          <span className="text-xs text-muted-foreground block">Total Réservations</span>
-          <strong className="text-2xl font-serif text-white">{reservations.length}</strong>
+      {!isSupabaseConfigured && (
+        <div className="flex items-start gap-3 rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4 text-xs text-amber-300">
+          <AlertTriangle className="size-4 shrink-0 mt-0.5 text-amber-400" />
+          <div>
+            <strong className="block text-amber-200 mb-0.5">
+              Mode Aperçu Local (Supabase non encore connecté)
+            </strong>
+            <span>
+              Vos modifications sont enregistrées sur cet appareil pour tester l'interface. Connectez Supabase
+              pour que vos changements apparaissent instantanément chez tous vos clients.
+            </span>
+          </div>
         </div>
-        <div className="rounded-2xl border border-border bg-card p-4">
-          <span className="text-xs text-muted-foreground block">Couverts Prévus</span>
-          <strong className="text-2xl font-serif text-primary">{totalGuests}</strong>
-        </div>
-        <div className="rounded-2xl border border-border bg-card p-4">
-          <span className="text-xs text-muted-foreground block">Confirmées</span>
-          <strong className="text-2xl font-serif text-emerald-400">
-            {reservations.filter(r => r.statut !== 'ANNULE').length}
-          </strong>
-        </div>
+      )}
+
+      {/* Navigation par onglets */}
+      <div className="flex flex-wrap gap-2 border-b border-border pb-4">
+        {TABS.map(tab => {
+          const Icon = tab.icon;
+          const isActive = activeTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setActiveTab(tab.id)}
+              className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition-all ${
+                isActive
+                  ? 'bg-primary text-white shadow-lg shadow-primary/30'
+                  : 'bg-secondary/70 text-muted-foreground hover:text-foreground border border-border'
+              }`}
+            >
+              <Icon className="size-4" />
+              <span>{tab.label}</span>
+            </button>
+          );
+        })}
       </div>
 
-      {/* Actions */}
-      <div className="flex justify-between items-center">
-        <button
-          onClick={loadData}
-          className="flex items-center gap-2 rounded-xl border border-border px-4 py-2 text-xs font-semibold text-white hover:border-primary"
-        >
-          <RefreshCw className={`size-3.5 ${loading ? 'animate-spin' : ''}`} /> Actualiser
-        </button>
-
-        <button
-          onClick={() => exportReservationsToExcel(reservations)}
-          className="flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-xs font-bold text-white shadow-lg hover:bg-primary-hover"
-        >
-          <Download className="size-4" /> Exporter en Excel (.xlsx)
-        </button>
-      </div>
-
-      {/* Tableau des réservations */}
-      <div className="overflow-x-auto rounded-2xl border border-border bg-card">
-        <table className="w-full text-left text-xs">
-          <thead className="border-b border-border bg-secondary/50 text-muted-foreground uppercase font-bold tracking-wider">
-            <tr>
-              <th className="p-3">Réf</th>
-              <th className="p-3">Client</th>
-              <th className="p-3">Contact</th>
-              <th className="p-3">Date</th>
-              <th className="p-3">Heure</th>
-              <th className="p-3">Couverts</th>
-              <th className="p-3">Occasion</th>
-              <th className="p-3">Statut</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-border/40 text-white">
-            {reservations.length === 0 ? (
-              <tr>
-                <td colSpan="8" className="p-8 text-center text-muted-foreground">
-                  Aucune réservation enregistrée.
-                </td>
-              </tr>
-            ) : (
-              reservations.map(r => (
-                <tr key={r.reference} className="hover:bg-secondary/30">
-                  <td className="p-3 font-mono font-bold text-primary">{r.reference}</td>
-                  <td className="p-3 font-semibold">{r.nom}</td>
-                  <td className="p-3">{r.telephone}</td>
-                  <td className="p-3">{r.date}</td>
-                  <td className="p-3 font-bold">{r.heure}</td>
-                  <td className="p-3">{r.personnes} pers.</td>
-                  <td className="p-3">{r.occasion || 'Standard'}</td>
-                  <td className="p-3">
-                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                      r.statut === 'ANNULE' ? 'bg-red-500/20 text-red-400' : 'bg-emerald-500/20 text-emerald-400'
-                    }`}>
-                      {r.statut || 'CONFIRME'}
-                    </span>
-                  </td>
-                </tr>
-              ))
-            )}
-          </tbody>
-        </table>
-      </div>
+      {/* Contenu de l'onglet actif */}
+      {activeTab === 'menu' && <MenuManagerTab />}
+      {activeTab === 'contacts' && <ContactsHoursTab />}
+      {activeTab === 'accueil' && <HeroGalleryTab />}
+      {activeTab === 'reservations' && <ReservationsTab />}
     </div>
   );
 }

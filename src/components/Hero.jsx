@@ -2,12 +2,25 @@ import React, { useRef, useState } from 'react';
 import { CalendarCheck, ShoppingBag, PhoneCall, Star } from 'lucide-react';
 import { useVibe } from '../context/VibeContext';
 import { useLanguage } from '../context/LanguageContext';
-import { RESTAURANT_CONFIG } from '../data/restaurant.config';
+import { useSiteContent } from '../context/SiteContentContext';
+import { DEFAULT_SITE_SETTINGS } from '../lib/siteContentService';
 
 export default function Hero() {
   const { isOpen, statusText } = useVibe();
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
+  const { settings } = useSiteContent();
   const heroRef = useRef(null);
+
+  const hero = settings.hero;
+  const isCustomTitle1 = hero.titlePart1 !== DEFAULT_SITE_SETTINGS.hero.titlePart1;
+  const isCustomTitle2 = hero.titlePart2 !== DEFAULT_SITE_SETTINGS.hero.titlePart2;
+  const isCustomSubtitle = hero.subtitle !== DEFAULT_SITE_SETTINGS.hero.subtitle;
+  const isCustomScore = hero.googleScoreText !== DEFAULT_SITE_SETTINGS.hero.googleScoreText;
+
+  const title1 = language === 'fr' || isCustomTitle1 ? hero.titlePart1 : t('heroTitlePart1');
+  const title2 = language === 'fr' || isCustomTitle2 ? hero.titlePart2 : t('heroTitlePart2');
+  const subtitle = language === 'fr' || isCustomSubtitle ? hero.subtitle : t('heroSubtitle');
+  const googleScore = language === 'fr' || isCustomScore ? hero.googleScoreText : t('heroGoogleReviews');
 
   // État de parallaxe 3D interactive au mouvement de souris
   const [tiltStyle, setTiltStyle] = useState({
@@ -65,7 +78,7 @@ export default function Hero() {
       <div className="absolute inset-0 z-0 overflow-hidden">
         <div style={tiltStyle} className="h-full w-full will-change-transform hero-3d-living">
           <img
-            src="/images/facade_jeep.jpg"
+            src={hero.image || '/images/facade_jeep.jpg'}
             alt="Façade El Fuego et terrasse extérieure à Cotonou"
             className="h-full w-full object-cover object-[center_42%]"
           />
@@ -100,19 +113,19 @@ export default function Hero() {
           <span>{statusText}</span>
           <span className="opacity-40">|</span>
           <span className="flex items-center gap-1 text-gold font-bold">
-            <Star className="size-3.5 fill-gold text-gold" /> {t('heroGoogleReviews')}
+            <Star className="size-3.5 fill-gold text-gold" /> {googleScore}
           </span>
         </div>
 
         {/* Titre Principal avec ombres 3D percutantes */}
         <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white animate-rise [text-shadow:_0_4px_16px_rgba(0,0,0,0.95),_0_2px_4px_rgba(0,0,0,0.9)]">
-          {t('heroTitlePart1')}<br />
-          <span className="text-primary [text-shadow:_0_4px_20px_rgba(232,72,12,0.6)]">{t('heroTitlePart2')}</span>
+          {title1}<br />
+          <span className="text-primary [text-shadow:_0_4px_20px_rgba(232,72,12,0.6)]">{title2}</span>
         </h1>
 
         {/* Sous-titre */}
         <p className="mx-auto mt-6 max-w-2xl text-base sm:text-xl text-white font-medium animate-rise [text-shadow:_0_2px_10px_rgba(0,0,0,0.95)]">
-          {t('heroSubtitle')}
+          {subtitle}
         </p>
 
         {/* Boutons d'Action 3D interactifs */}
@@ -132,7 +145,7 @@ export default function Hero() {
             <span>{t('heroOrderBtn')}</span>
           </a>
           <a
-            href={`tel:${RESTAURANT_CONFIG.contact.phoneFormatted}`}
+            href={`tel:${settings.contact.phoneFormatted}`}
             className="flex items-center gap-2 rounded-full border border-white/40 bg-black/50 px-6 py-4 text-sm font-semibold text-white hover:border-primary hover:-translate-y-1 backdrop-blur-md transition-all duration-300 shadow-xl"
           >
             <PhoneCall className="size-4 text-primary" />

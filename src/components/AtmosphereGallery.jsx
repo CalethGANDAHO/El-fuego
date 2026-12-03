@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
-import { galleryImages } from '../data/galleryData';
 import { X, ZoomIn } from 'lucide-react';
 import TiltCard from './common/TiltCard';
+import { useSiteContent } from '../context/SiteContentContext';
 
 export default function AtmosphereGallery() {
   const [selectedImage, setSelectedImage] = useState(null);
+  const { settings } = useSiteContent();
+  const galleryImages = settings.gallery || [];
 
   return (
     <section id="galerie" className="relative mx-auto max-w-7xl px-5 py-24 sm:px-8">

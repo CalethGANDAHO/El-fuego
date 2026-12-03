@@ -1,10 +1,12 @@
 import React from 'react';
-import { MapPin, Clock, Phone, Navigation, MessageCircle } from 'lucide-react';
-import { RESTAURANT_CONFIG } from '../data/restaurant.config';
+import { MapPin, Clock, Phone, Mail, Navigation, MessageCircle } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { useSiteContent } from '../context/SiteContentContext';
 
 export default function LocationAccess() {
   const { t } = useLanguage();
+  const { settings } = useSiteContent();
+  const { identity, contact, hours } = settings;
 
   return (
     <section id="contact" className="relative mx-auto max-w-7xl px-5 py-24 sm:px-8">
@@ -19,8 +21,10 @@ export default function LocationAccess() {
               <MapPin className="size-5 text-primary shrink-0 mt-1" />
               <div>
                 <strong className="text-foreground block font-serif">{t('locAddressTitle')}</strong>
-                <span className="text-muted-foreground">{RESTAURANT_CONFIG.identity.address}</span>
-                <p className="text-xs text-muted-foreground/80 mt-1">Akpakpa, carrefour Le Bélier (direction plage).</p>
+                <span className="text-muted-foreground">{identity.address}</span>
+                {identity.addressHint && (
+                  <p className="text-xs text-muted-foreground/80 mt-1">{identity.addressHint}</p>
+                )}
               </div>
             </div>
 
@@ -28,8 +32,8 @@ export default function LocationAccess() {
               <Clock className="size-5 text-primary shrink-0 mt-1" />
               <div>
                 <strong className="text-foreground block font-serif">{t('locHoursTitle')}</strong>
-                <span className="text-muted-foreground block">Lun – Ven : 9h00 – Minuit</span>
-                <span className="text-muted-foreground block">Sam – Dim : 9h00 – 1h00 du matin</span>
+                <span className="text-muted-foreground block">{hours.weekdaysLabel}</span>
+                <span className="text-muted-foreground block">{hours.weekendsLabel}</span>
               </div>
             </div>
 
@@ -37,16 +41,28 @@ export default function LocationAccess() {
               <Phone className="size-5 text-primary shrink-0 mt-1" />
               <div>
                 <strong className="text-foreground block font-serif">{t('locPhoneTitle')}</strong>
-                <a href={`tel:${RESTAURANT_CONFIG.contact.phoneFormatted}`} className="text-primary font-bold hover:underline">
-                  {RESTAURANT_CONFIG.contact.phoneFormatted}
+                <a href={`tel:${contact.phoneFormatted}`} className="text-primary font-bold hover:underline">
+                  {contact.phoneFormatted}
                 </a>
               </div>
             </div>
+
+            {contact.email && (
+              <div className="flex gap-3">
+                <Mail className="size-5 text-primary shrink-0 mt-1" />
+                <div>
+                  <strong className="text-foreground block font-serif">E-mail</strong>
+                  <a href={`mailto:${contact.email}`} className="text-primary font-semibold hover:underline break-all">
+                    {contact.email}
+                  </a>
+                </div>
+              </div>
+            )}
           </div>
 
           <div className="mt-8 flex flex-wrap gap-3">
             <a
-              href={RESTAURANT_CONFIG.contact.mapsUrl}
+              href={contact.mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-xs font-bold text-white shadow-lg hover:bg-primary-hover transition-colors"
@@ -54,7 +70,7 @@ export default function LocationAccess() {
               <Navigation className="size-4" /> {t('locGpsBtn')}
             </a>
             <a
-              href={`https://wa.me/${RESTAURANT_CONFIG.contact.whatsappNumber}`}
+              href={`https://wa.me/${contact.whatsappNumber}`}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 rounded-xl bg-[#25d366] px-5 py-3 text-xs font-bold text-white shadow-lg hover:opacity-90 transition-opacity"

@@ -1,10 +1,11 @@
 import React from 'react';
 import { MessageCircle } from 'lucide-react';
-import { RESTAURANT_CONFIG } from '../data/restaurant.config';
+import { useSiteContent } from '../context/SiteContentContext';
 
 export default function FloatingWhatsApp() {
-  const defaultMsg = encodeURIComponent("Bonjour El Fuego & Exoti'K, j'aimerais avoir des informations.");
-  const url = `https://wa.me/${RESTAURANT_CONFIG.contact.whatsappNumber}?text=${defaultMsg}`;
+  const { settings } = useSiteContent();
+  const defaultMsg = encodeURIComponent(`Bonjour ${settings.identity.name}, j'aimerais avoir des informations.`);
+  const url = `https://wa.me/${settings.contact.whatsappNumber}?text=${defaultMsg}`;
 
   return (
     <a

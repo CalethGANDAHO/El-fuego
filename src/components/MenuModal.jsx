@@ -1,7 +1,7 @@
 import React from 'react';
 import { X, CalendarCheck } from 'lucide-react';
 
-export default function MenuModal({ dish, onClose, onSelectForReservation }) {
+export default function MenuModal({ dish, showPrices = true, onClose, onSelectForReservation }) {
   if (!dish) return null;
 
   return (
@@ -15,11 +15,13 @@ export default function MenuModal({ dish, onClose, onSelectForReservation }) {
         </button>
 
         <div className="relative h-64 w-full">
-          <img src={dish.image} alt={dish.name} className="h-full w-full object-cover" />
+          <img src={dish.image || '/images/flyer.jpg'} alt={dish.name} className="h-full w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent" />
-          <span className="absolute bottom-4 left-6 rounded-full bg-primary px-3.5 py-1 text-sm font-bold text-white shadow-md">
-            {dish.price}
-          </span>
+          {showPrices && dish.price && (
+            <span className="absolute bottom-4 left-6 rounded-full bg-primary px-3.5 py-1 text-sm font-bold text-white shadow-md">
+              {dish.price}
+            </span>
+          )}
         </div>
 
         <div className="p-6">

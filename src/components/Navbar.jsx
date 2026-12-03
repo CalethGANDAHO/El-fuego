@@ -2,13 +2,17 @@ import React, { useState } from 'react';
 import { Phone, Lock, Menu as MenuIcon, X, CalendarCheck, Sun, Moon, Globe } from 'lucide-react';
 import { useVibe } from '../context/VibeContext';
 import { useLanguage } from '../context/LanguageContext';
-import { RESTAURANT_CONFIG } from '../data/restaurant.config';
+import { useSiteContent } from '../context/SiteContentContext';
 
 export default function Navbar({ onOpenAdmin }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { vibe, toggleVibe } = useVibe();
   const { language, setLanguage, t } = useLanguage();
+  const { settings } = useSiteContent();
   const [langMenuOpen, setLangMenuOpen] = useState(false);
+
+  const phoneFormatted = settings.contact.phoneFormatted;
+  const shortPhone = phoneFormatted.replace(/^\+229\s*0?1?\s*/, '').trim() || phoneFormatted;
 
   const languages = [
     { code: 'fr', label: 'Français', flag: '🇫🇷' },
@@ -26,9 +30,12 @@ export default function Navbar({ onOpenAdmin }) {
           <span className="text-3xl animate-flame-pulse">🔥</span>
           <div className="flex flex-col">
             <span className="font-serif text-2xl font-black tracking-tight text-foreground group-hover:text-primary transition-colors">
-              El Fuego <span className="text-exotik font-sans font-extrabold text-xl">& Exoti’K</span>
+              {settings.identity.shortBrandLeft}{' '}
+              <span className="text-exotik font-sans font-extrabold text-xl">{settings.identity.shortBrandRight}</span>
             </span>
-            <span className="text-[10px] tracking-widest uppercase text-muted-foreground font-semibold">Cotonou · Akpakpa</span>
+            <span className="text-[10px] tracking-widest uppercase text-muted-foreground font-semibold">
+              {settings.identity.locationBadge}
+            </span>
           </div>
         </a>
 
@@ -95,11 +102,11 @@ export default function Navbar({ onOpenAdmin }) {
           </button>
 
           <a
-            href={`tel:${RESTAURANT_CONFIG.contact.phoneFormatted}`}
+            href={`tel:${phoneFormatted}`}
             className="flex items-center gap-1.5 rounded-full border border-border px-3.5 py-2 text-xs font-semibold text-foreground hover:border-primary transition-colors"
           >
             <Phone className="size-3.5 text-primary" />
-            <span>59 29 02 29</span>
+            <span>{shortPhone}</span>
           </a>
 
           <a
@@ -157,7 +164,7 @@ export default function Navbar({ onOpenAdmin }) {
           
           <div className="pt-2 flex flex-col gap-2">
             <a
-              href={`tel:${RESTAURANT_CONFIG.contact.phoneFormatted}`}
+              href={`tel:${phoneFormatted}`}
               className="flex items-center justify-center gap-2 rounded-xl bg-secondary py-3 text-sm font-semibold text-foreground"
             >
               <Phone className="size-4 text-primary" />
