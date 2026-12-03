@@ -75,14 +75,17 @@ export async function createReservation(bookingData) {
     created_at: new Date().toISOString()
   };
 
-  if (isSupabaseConfigured) {
+  if (isSupabaseConfigured && supabase) {
     try {
-      const { data, error } = await supabase
+      const { error } = await supabase
         .from('reservations')
-        .insert([newReservation])
-        .select()
-        .single();
-      if (!error && data) return data;
+        .insert([newReservation]);
+      if (!error) {
+        const list = getLocalReservations();
+        list.unshift(newReservation);
+        saveLocalReservations(list);
+        return newReservation;
+      }
     } catch (e) {
       console.warn("Supabase indisponible, sauvegarde locale.");
     }
@@ -98,14 +101,13 @@ export async function getReservationByReference(reference) {
   if (!reference) return null;
   const cleanRef = reference.trim().toUpperCase();
 
-  if (isSupabaseConfigured) {
+  if (isSupabaseConfigured && supabase) {
     try {
       const { data, error } = await supabase
-        .from('reservations')
-        .select('*')
-        .eq('reference', cleanRef)
-        .single();
-      if (!error && data) return data;
+        .rpc('get_reservation_by_reference', { p_reference: cleanRef });
+      if (!error && Array.isArray(data) && data.length > 0) {
+        return data[0];
+      }
     } catch (e) {}
   }
 
@@ -117,12 +119,10 @@ export async function cancelReservation(reference) {
   if (!reference) return false;
   const cleanRef = reference.trim().toUpperCase();
 
-  if (isSupabaseConfigured) {
+  if (isSupabaseConfigured && supabase) {
     try {
       await supabase
-        .from('reservations')
-        .update({ statut: 'ANNULE' })
-        .eq('reference', cleanRef);
+        .rpc('cancel_reservation_by_reference', { p_reference: cleanRef });
     } catch (e) {}
   }
 

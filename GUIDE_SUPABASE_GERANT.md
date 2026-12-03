@@ -25,12 +25,19 @@ Ce guide explique en 4 étapes simples comment activer l'espace de gestion en li
 
 ---
 
-## Étape 3 : Créer le compte de connexion du Gérant
+## Étape 3 : Créer et autoriser le compte de connexion du Gérant
 
-1. Dans le menu gauche de Supabase, allez dans **Authentication** > **Users**.
-2. Cliquez sur **Add user** > **Create new user**.
-3. Entrez l'**adresse e-mail** et le **mot de passe** que le gérant utilisera pour ouvrir le cadenas sur le site web.
-4. Cochez **Auto Confirm User** puis cliquez sur **Create user**.
+1. Dans le menu gauche de Supabase, allez dans **Authentication** > **Sign In / Providers** et **désactivez** l'option **Allow new users to sign up** *(pour empêcher quiconque de créer un compte sur votre base)*.
+2. Allez dans **Authentication** > **Users**.
+3. Cliquez sur **Add user** > **Create new user**.
+4. Entrez l'**adresse e-mail** et le **mot de passe** que le gérant utilisera pour ouvrir le cadenas sur le site web.
+5. Cochez **Auto Confirm User** puis cliquez sur **Create user**.
+6. Dans **SQL Editor**, exécutez cette ligne (en remplaçant l'e-mail par celui du gérant) pour lui donner les droits d'administration :
+   ```sql
+   INSERT INTO private.admin_users (user_id, email)
+   SELECT id, email FROM auth.users WHERE email = 'votre-email-gerant@exemple.com'
+   ON CONFLICT (user_id) DO NOTHING;
+   ```
 
 ---
 
