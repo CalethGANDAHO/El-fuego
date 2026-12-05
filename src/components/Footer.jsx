@@ -53,7 +53,7 @@ export default function Footer() {
         {/* Signature de l'agence ayant réalisé le site */}
         <div className="mt-5 pt-4 border-t border-border/60 flex flex-col items-center gap-1">
           <a
-            href="https://famous-cascaron-9a1fc6.netlify.app/"
+            href="https://prospectus-c9op.netlify.app/"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Découvrir le prospectus d'El-Sabaoth Digital Solutions, réalisé par Caleth et El-Schamma"
