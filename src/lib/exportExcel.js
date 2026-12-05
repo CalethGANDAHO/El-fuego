@@ -1,11 +1,10 @@
-import * as XLSX from 'xlsx';
-
-export function exportReservationsToExcel(reservations) {
+export async function exportReservationsToExcel(reservations) {
   if (!reservations || reservations.length === 0) {
     alert("Aucune réservation à exporter.");
     return;
   }
 
+  const XLSX = await import('xlsx');
   const rows = reservations.map(r => ({
     "Référence": r.reference,
     "Date": r.date,
@@ -16,7 +15,7 @@ export function exportReservationsToExcel(reservations) {
     "Téléphone": r.telephone,
     "Email": r.email || "",
     "Notes": r.demandes_speciales || "",
-    "Statut": r.statut || "CONFIRME",
+    "Statut": r.statut || "EN_ATTENTE",
     "Créé le": r.created_at || ""
   }));
 

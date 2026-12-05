@@ -1,12 +1,13 @@
-import React, { useState } from 'react';
+import React, { lazy, Suspense, useState } from 'react';
 import Step1DateTime from './Step1DateTime';
 import Step2ContactConfirm from './Step2ContactConfirm';
-import ReservationSuccessModal from './ReservationSuccessModal';
-import DigitalPassModal from './DigitalPassModal';
 import ManageReservationModal from './ManageReservationModal';
 import { createReservation, generateWhatsAppConfirmationLink, generateWhatsAppFallbackLink } from '../../lib/reservationService';
 import { useLanguage } from '../../context/LanguageContext';
 import { Search } from 'lucide-react';
+
+const ReservationSuccessModal = lazy(() => import('./ReservationSuccessModal'));
+const DigitalPassModal = lazy(() => import('./DigitalPassModal'));
 
 export default function ReservationSection({ preselectedDish }) {
   const [step, setStep] = useState(0);
@@ -123,16 +124,27 @@ export default function ReservationSection({ preselectedDish }) {
       </div>
 
       {/* Modales Confirmation & Pass */}
-      <ReservationSuccessModal
-        reservation={confirmedReservation}
-        onClose={() => setConfirmedReservation(null)}
-        onOpenPass={() => setShowPassModal(true)}
-      />
+      {confirmedReservation && !showPassModal && (
+        <Suspense fallback={null}>
+          <ReservationSuccessModal
+            reservation={confirmedReservation}
+            onClose={() => setConfirmedReservation(null)}
+            onOpenPass={() => setShowPassModal(true)}
+          />
+        </Suspense>
+      )}
 
-      <DigitalPassModal
-        reservation={confirmedReservation}
-        onClose={() => setShowPassModal(false)}
-      />
+      {confirmedReservation && showPassModal && (
+        <Suspense fallback={null}>
+          <DigitalPassModal
+            reservation={confirmedReservation}
+            onClose={() => {
+              setShowPassModal(false);
+              setConfirmedReservation(null);
+            }}
+          />
+        </Suspense>
+      )}
 
       <ManageReservationModal
         isOpen={showManageModal}

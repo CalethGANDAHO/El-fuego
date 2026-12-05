@@ -59,7 +59,7 @@ export default function Step1DateTime({ booking, updateField, onNext }) {
         {booking.personnes >= 8 && (
           <div className="mt-3 flex items-center gap-2 text-xs text-gold">
             <AlertCircle className="size-4 shrink-0" />
-            <span>Grand groupe : un acompte peut être demandé pour bloquer l'espace.</span>
+            <span>Pour un grand groupe, contactez le restaurant afin de vérifier la disponibilité.</span>
           </div>
         )}
       </div>

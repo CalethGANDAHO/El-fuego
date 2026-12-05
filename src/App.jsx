@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { lazy, Suspense, useState } from 'react';
 import { VibeProvider } from './context/VibeContext';
 import { LanguageProvider } from './context/LanguageContext';
 import { SiteContentProvider } from './context/SiteContentContext';
@@ -16,7 +16,8 @@ import LocationAccess from './components/LocationAccess';
 import Footer from './components/Footer';
 import MobileBottomNav from './components/MobileBottomNav';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
-import AdminModal from './components/AdminDashboard/AdminModal';
+
+const AdminModal = lazy(() => import('./components/AdminDashboard/AdminModal'));
 
 export default function App() {
   const [isAdminOpen, setIsAdminOpen] = useState(false);
@@ -58,7 +59,7 @@ export default function App() {
             {/* 7. Galerie photos de l'ambiance avec 3D Tilt */}
             <AtmosphereGallery />
 
-            {/* 8. Avis vérifiés Google Maps */}
+            {/* 8. Lien vers les avis Google Maps */}
             <ReviewsSection />
 
             {/* 9. Atouts & Caractéristiques */}
@@ -78,7 +79,9 @@ export default function App() {
           <FloatingWhatsApp />
 
           {/* Modale d'administration restaurateur protégée */}
-          <AdminModal isOpen={isAdminOpen} onClose={() => setIsAdminOpen(false)} />
+          <Suspense fallback={null}>
+            <AdminModal isOpen={isAdminOpen} onClose={() => setIsAdminOpen(false)} />
+          </Suspense>
           </div>
         </VibeProvider>
       </SiteContentProvider>

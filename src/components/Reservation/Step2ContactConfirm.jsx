@@ -110,7 +110,7 @@ export default function Step2ContactConfirm({ booking, updateField, onSubmit, on
           </label>
           <input
             type="email"
-            placeholder="Pour recevoir un double de confirmation par e-mail"
+            placeholder="Ex : nom@exemple.com"
             value={booking.email}
             onChange={e => updateField('email', e.target.value)}
             className="w-full rounded-2xl border border-border bg-card px-5 py-3.5 text-sm text-foreground focus:border-primary focus:outline-none"

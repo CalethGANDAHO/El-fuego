@@ -71,7 +71,7 @@ export async function createReservation(bookingData) {
     ...bookingData,
     telephone: phoneValidation.formatted,
     reference,
-    statut: 'CONFIRME',
+    statut: 'EN_ATTENTE',
     created_at: new Date().toISOString()
   };
 
@@ -80,15 +80,26 @@ export async function createReservation(bookingData) {
       const { error } = await supabase
         .from('reservations')
         .insert([newReservation]);
-      if (!error) {
-        const list = getLocalReservations();
-        list.unshift(newReservation);
-        saveLocalReservations(list);
+      if (error) {
+        if (import.meta.env.PROD) {
+          throw new Error("La demande n’a pas été enregistrée. Réessayez ou contactez le restaurant sur WhatsApp.");
+        }
+        console.warn("Supabase indisponible, sauvegarde locale de développement.");
+      } else {
         return newReservation;
       }
     } catch (e) {
-      console.warn("Supabase indisponible, sauvegarde locale.");
+      if (import.meta.env.PROD) {
+        throw e instanceof Error
+          ? e
+          : new Error("La demande n’a pas été enregistrée. Réessayez ou contactez le restaurant sur WhatsApp.");
+      }
+      console.warn("Supabase indisponible, sauvegarde locale de développement.");
     }
+  }
+
+  if (import.meta.env.PROD) {
+    throw new Error("La réservation en ligne n’est pas disponible. Votre demande n’a pas été enregistrée; contactez le restaurant sur WhatsApp.");
   }
 
   const list = getLocalReservations();
@@ -105,10 +116,18 @@ export async function getReservationByReference(reference) {
     try {
       const { data, error } = await supabase
         .rpc('get_reservation_by_reference', { p_reference: cleanRef });
+      if (error) throw error;
       if (!error && Array.isArray(data) && data.length > 0) {
         return data[0];
       }
-    } catch (e) {}
+      return null;
+    } catch (e) {
+      if (import.meta.env.PROD) {
+        throw new Error('Impossible de vérifier cette référence auprès du restaurant. Réessayez plus tard.');
+      }
+    }
+  } else if (import.meta.env.PROD) {
+    throw new Error('La consultation des demandes est indisponible sans Supabase.');
   }
 
   const list = getLocalReservations();
@@ -120,10 +139,13 @@ export async function cancelReservation(reference) {
   const cleanRef = reference.trim().toUpperCase();
 
   if (isSupabaseConfigured && supabase) {
-    try {
-      await supabase
-        .rpc('cancel_reservation_by_reference', { p_reference: cleanRef });
-    } catch (e) {}
+    const { data, error } = await supabase
+      .rpc('cancel_reservation_by_reference', { p_reference: cleanRef });
+    if (error) throw new Error('Impossible d’annuler la demande auprès du restaurant.');
+    if (!data) throw new Error('Cette demande ne peut pas être annulée.');
+    return true;
+  } else if (import.meta.env.PROD) {
+    throw new Error('L’annulation des demandes est indisponible sans Supabase.');
   }
 
   const list = getLocalReservations();
@@ -151,14 +173,21 @@ export async function updateReservationStatus(reference, statut) {
 }
 
 export async function getAllReservations() {
-  if (isSupabaseConfigured) {
+  if (isSupabaseConfigured && supabase) {
     try {
       const { data, error } = await supabase
         .from('reservations')
         .select('*')
         .order('date', { ascending: false });
-      if (!error && data) return data;
-    } catch (e) {}
+      if (error) throw error;
+      return data || [];
+    } catch (e) {
+      if (import.meta.env.PROD) {
+        throw new Error("Impossible de charger les réservations depuis Supabase. Vérifiez la connexion et les droits du compte gérant.");
+      }
+    }
+  } else if (import.meta.env.PROD) {
+    throw new Error("Supabase n’est pas configuré. Les réservations partagées ne sont pas disponibles.");
   }
   return getLocalReservations();
 }
@@ -180,10 +209,10 @@ export function generateWhatsAppConfirmationLink(reservation) {
     `📞 *Téléphone :* ${reservation.telephone}\n` +
     (reservation.demandes_speciales ? `📝 *Précisions :* ${reservation.demandes_speciales}\n` : '') +
     `\n━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
-    `⏰ *Table retenue 15 minutes.*\n` +
+    `⏳ *Cette demande reste en attente de confirmation du restaurant.*\n` +
     `📍 ${address}\n` +
     `━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
-    `Merci de me confirmer la prise en compte de ma table !`;
+    `Merci de vérifier la disponibilité et de me confirmer cette demande.`;
 
   return `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
 }

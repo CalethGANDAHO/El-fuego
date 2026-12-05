@@ -1,5 +1,5 @@
 import React from 'react';
-import { CalendarCheck, ShoppingBag, PhoneCall, Star } from 'lucide-react';
+import { CalendarCheck, ShoppingBag, PhoneCall } from 'lucide-react';
 import { useVibe } from '../context/VibeContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useSiteContent } from '../context/SiteContentContext';
@@ -13,12 +13,10 @@ export default function Hero() {
   const isCustomTitle1 = hero.titlePart1 !== DEFAULT_SITE_SETTINGS.hero.titlePart1;
   const isCustomTitle2 = hero.titlePart2 !== DEFAULT_SITE_SETTINGS.hero.titlePart2;
   const isCustomSubtitle = hero.subtitle !== DEFAULT_SITE_SETTINGS.hero.subtitle;
-  const isCustomScore = hero.googleScoreText !== DEFAULT_SITE_SETTINGS.hero.googleScoreText;
 
   const title1 = language === 'fr' || isCustomTitle1 ? hero.titlePart1 : t('heroTitlePart1');
   const title2 = language === 'fr' || isCustomTitle2 ? hero.titlePart2 : t('heroTitlePart2');
   const subtitle = language === 'fr' || isCustomSubtitle ? hero.subtitle : t('heroSubtitle');
-  const googleScore = language === 'fr' || isCustomScore ? hero.googleScoreText : t('heroGoogleReviews');
 
   // Particules d'étincelles légères et fluides
   const embers = [
@@ -72,10 +70,6 @@ export default function Hero() {
         <div className="inline-flex items-center gap-3 rounded-full border border-white/30 bg-black/60 px-5 py-2 backdrop-blur-md shadow-2xl text-xs sm:text-sm font-semibold text-white mb-6 animate-float-3d">
           <span className={`size-2.5 rounded-full ${isOpen ? 'bg-emerald-400 shadow-[0_0_12px_#34d399]' : 'bg-red-500'}`} />
           <span>{statusText}</span>
-          <span className="opacity-40">|</span>
-          <span className="flex items-center gap-1 text-gold font-bold">
-            <Star className="size-3.5 fill-gold text-gold" /> {googleScore}
-          </span>
         </div>
 
         {/* Titre Principal avec ombres 3D percutantes */}

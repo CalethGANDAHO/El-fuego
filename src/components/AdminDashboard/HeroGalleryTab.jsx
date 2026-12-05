@@ -126,16 +126,6 @@ export default function HeroGalleryTab() {
               className="w-full rounded-xl border border-border bg-card px-3.5 py-2.5 text-sm text-foreground focus:border-primary focus:outline-none"
             />
           </div>
-          <div>
-            <label className="block font-semibold text-muted-foreground mb-1">Note Google affichée</label>
-            <input
-              type="text"
-              value={hero.googleScoreText}
-              onChange={e => setHero({ ...hero, googleScoreText: e.target.value })}
-              placeholder="4,1 sur Google"
-              className="w-full rounded-xl border border-border bg-card px-3.5 py-2.5 text-sm text-foreground focus:border-primary focus:outline-none"
-            />
-          </div>
           <div className="sm:col-span-2 space-y-2">
             <label className="block font-semibold text-muted-foreground">Photo principale d'arrière-plan</label>
             <div className="flex flex-wrap items-center gap-3">

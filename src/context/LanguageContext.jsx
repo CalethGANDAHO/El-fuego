@@ -21,7 +21,6 @@ export const TRANSLATIONS = {
     navAdmin: "Espace Administrateur",
 
     // Hero
-    heroGoogleReviews: "4,1 sur Google",
     heroTitlePart1: "Le feu des grillades,",
     heroTitlePart2: "la fraîcheur des fruits.",
     heroSubtitle: "Restaurant, pizzeria, bar à cocktails et comptoir de fruits frais d'exception à Akpakpa, Cotonou. Savourez nos créations sur place, à emporter ou en livraison rapide.",
@@ -69,8 +68,8 @@ export const TRANSLATIONS = {
     // Reservation
     resEyebrow: "Système de Réservation Simplifié & WhatsApp",
     resStep1Title: "1. Date, Couverts & Heure",
-    resStep2Title: "2. Vos Coordonnées & Envoi WhatsApp",
-    resManageBtn: "Gérer ma table",
+    resStep2Title: "2. Vos coordonnées & demande",
+    resManageBtn: "Gérer ma demande",
     resDateLabel: "1. Date de votre venue",
     resGuestsLabel: "2. Nombre de convives",
     resTimeLabel: "3. Heure d'arrivée",
@@ -78,10 +77,10 @@ export const TRANSLATIONS = {
     resSpecialRequests: "Demandes particulières (facultatif)",
     resStep1Next: "Continuer vers mes coordonnées",
     resStep2Prev: "← Modifier la date",
-    resStep2Submit: "Valider & Envoyer sur WhatsApp 🔥",
+    resStep2Submit: "Envoyer ma demande",
     resRecapTitle: "Récapitulatif de votre demande",
     resSubmitting: "Validation en cours...",
-    resHelpWhatsApp: "Vous préférez réserver directement par message ?",
+    resHelpWhatsApp: "Vous préférez contacter le restaurant directement ?",
 
     // Location & Horaires
     locEyebrow: "Nous Situer",
@@ -127,7 +126,6 @@ export const TRANSLATIONS = {
     navAdmin: "Manager Area",
 
     // Hero
-    heroGoogleReviews: "4.1 on Google",
     heroTitlePart1: "The fire of grilled feasts,",
     heroTitlePart2: "the freshness of tropical fruits.",
     heroSubtitle: "Exceptional wood-fired grill restaurant, pizzeria, cocktail bar and fresh fruit lounge in Akpakpa, Cotonou. Dine in, take out or fast home delivery.",
@@ -175,8 +173,8 @@ export const TRANSLATIONS = {
     // Reservation
     resEyebrow: "Streamlined Booking & WhatsApp",
     resStep1Title: "1. Date, Guests & Time",
-    resStep2Title: "2. Your Details & WhatsApp Confirm",
-    resManageBtn: "Manage my booking",
+    resStep2Title: "2. Your details & request",
+    resManageBtn: "Manage my request",
     resDateLabel: "1. Reservation date",
     resGuestsLabel: "2. Number of guests",
     resTimeLabel: "3. Arrival time",
@@ -184,10 +182,10 @@ export const TRANSLATIONS = {
     resSpecialRequests: "Special requests (optional)",
     resStep1Next: "Continue to contact details",
     resStep2Prev: "← Change date",
-    resStep2Submit: "Confirm & Send to WhatsApp 🔥",
+    resStep2Submit: "Send my request",
     resRecapTitle: "Summary of your booking",
     resSubmitting: "Processing...",
-    resHelpWhatsApp: "Prefer booking directly by message?",
+    resHelpWhatsApp: "Prefer contacting the restaurant directly?",
 
     // Location & Horaires
     locEyebrow: "Find Us",
@@ -233,7 +231,6 @@ export const TRANSLATIONS = {
     navAdmin: "Àkóso Ilé",
 
     // Hero
-    heroGoogleReviews: "4.1 lórí Google",
     heroTitlePart1: "Iná ìsun-ẹran dídùn,",
     heroTitlePart2: "tútù àti dídùn àwọn èso.",
     heroSubtitle: "Ilé oúnjẹ àtàtà fún ẹran yíyan, pizza, ohun mímu àti èso titun ní Akpakpa, Cotonou. Jẹun níbẹ̀ tàbí gba oúnjẹ lọ ilé ní kánkán.",
@@ -281,8 +278,8 @@ export const TRANSLATIONS = {
     // Reservation
     resEyebrow: "Ètò Ìfipamọ́ Tábìlì & WhatsApp",
     resStep1Title: "1. Ọjọ́, Iye Ènìyàn & Àkókò",
-    resStep2Title: "2. Orúkọ Rẹ & Ìfiránṣẹ́ WhatsApp",
-    resManageBtn: "Ṣàyẹ̀wò tábìlì mi",
+    resStep2Title: "2. Àlàyé rẹ & ìbéèrè",
+    resManageBtn: "Ṣàkóso ìbéèrè mi",
     resDateLabel: "1. Ọjọ́ tí o fẹ́ wá",
     resGuestsLabel: "2. Iye ènìyàn",
     resTimeLabel: "3. Àkókò wíwá",
@@ -290,7 +287,7 @@ export const TRANSLATIONS = {
     resSpecialRequests: "Àwọn ìbéèrè pàtàkì (bí o bá fẹ́)",
     resStep1Next: "Tẹ̀síwájú sí orúkọ mi",
     resStep2Prev: "← Yí ọjọ́ padà",
-    resStep2Submit: "Fọwọ́sí & Fi ránṣẹ́ sí WhatsApp 🔥",
+    resStep2Submit: "Fi ìbéèrè mi ránṣẹ́",
     resRecapTitle: "Àkópọ̀ ìbéèrè rẹ",
     resSubmitting: "Ó ń lọ lọ́wọ́...",
     resHelpWhatsApp: "Ṣé o fẹ́ fi ránṣẹ́ tààrà lórí WhatsApp?",

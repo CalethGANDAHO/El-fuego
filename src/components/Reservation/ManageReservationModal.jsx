@@ -9,6 +9,7 @@ export default function ManageReservationModal({ isOpen, onClose }) {
   const [reservation, setReservation] = useState(null);
   const [notFound, setNotFound] = useState(false);
   const [cancelled, setCancelled] = useState(false);
+  const [lookupError, setLookupError] = useState('');
 
   if (!isOpen) return null;
 
@@ -19,6 +20,7 @@ export default function ManageReservationModal({ isOpen, onClose }) {
     setNotFound(false);
     setReservation(null);
     setCancelled(false);
+    setLookupError('');
 
     try {
       const res = await getReservationByReference(refInput);
@@ -28,7 +30,7 @@ export default function ManageReservationModal({ isOpen, onClose }) {
         setNotFound(true);
       }
     } catch {
-      setNotFound(true);
+      setLookupError('Impossible de joindre le service de réservation. Réessayez ou contactez le restaurant sur WhatsApp.');
     } finally {
       setLoading(false);
     }
@@ -60,9 +62,9 @@ export default function ManageReservationModal({ isOpen, onClose }) {
           <X className="size-5" />
         </button>
 
-        <h3 className="font-serif text-2xl font-bold text-foreground mb-2">Gérer ma réservation</h3>
+        <h3 className="font-serif text-2xl font-bold text-foreground mb-2">Gérer ma demande</h3>
         <p className="text-xs text-muted-foreground mb-6">
-          Saisissez votre référence (ex : FUEGO-2026-XXXX) pour consulter ou annuler sans frais.
+          Saisissez votre référence (ex : FUEGO-2026-XXXX) pour consulter ou annuler votre demande.
         </p>
 
         <form onSubmit={handleSearch} className="flex gap-2 mb-6">
@@ -90,14 +92,26 @@ export default function ManageReservationModal({ isOpen, onClose }) {
           </div>
         )}
 
+        {lookupError && (
+          <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-300">
+            {lookupError}
+          </div>
+        )}
+
         {reservation && (
           <div className="rounded-2xl border border-border bg-background/60 p-5 space-y-3 text-xs">
             <div className="flex justify-between items-center border-b border-border/50 pb-2">
               <span className="font-mono font-bold text-gold">{reservation.reference}</span>
               <span className={`px-2.5 py-0.5 rounded-full font-bold uppercase text-[10px] ${
-                reservation.statut === 'ANNULE' ? 'bg-red-500/20 text-red-400' : 'bg-emerald-500/20 text-emerald-400'
+                reservation.statut === 'ANNULE'
+                  ? 'bg-red-500/20 text-red-400'
+                  : reservation.statut === 'EN_ATTENTE'
+                  ? 'bg-amber-500/20 text-amber-300'
+                  : 'bg-emerald-500/20 text-emerald-400'
               }`}>
-                {reservation.statut || 'CONFIRME'}
+                {reservation.statut === 'EN_ATTENTE'
+                  ? 'En attente'
+                  : reservation.statut || 'En attente'}
               </span>
             </div>
 
@@ -113,7 +127,7 @@ export default function ManageReservationModal({ isOpen, onClose }) {
                   disabled={loading}
                   className="w-full flex items-center justify-center gap-1.5 rounded-xl border border-red-500/40 bg-red-500/10 py-2.5 text-xs font-bold text-red-400 hover:bg-red-500/20"
                 >
-                  <Ban className="size-3.5" /> Annuler cette réservation
+                  <Ban className="size-3.5" /> Annuler ma demande
                 </button>
               </div>
             )}

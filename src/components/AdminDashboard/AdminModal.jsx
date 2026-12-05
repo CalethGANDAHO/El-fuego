@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { X, Lock, LogOut } from 'lucide-react';
 import AdminDashboardView from './AdminDashboardView';
-import { RESTAURANT_CONFIG } from '../../data/restaurant.config';
 import { supabase, isSupabaseConfigured } from '../../lib/supabase';
 import { useSiteContent } from '../../context/SiteContentContext';
 
@@ -28,34 +27,27 @@ export default function AdminModal({ isOpen, onClose }) {
     e.preventDefault();
     setErrorMsg('');
 
-    if (isSupabaseConfigured && supabase) {
-      setSubmitting(true);
-      try {
-        const { error } = await supabase.auth.signInWithPassword({
-          email: email.trim(),
-          password
-        });
-        if (error) {
-          setErrorMsg('E-mail ou mot de passe administrateur incorrect.');
-        } else {
-          setIsAuthenticated(true);
-          setPassword('');
-        }
-      } catch {
-        setErrorMsg('Impossible de joindre Supabase Auth.');
-      } finally {
-        setSubmitting(false);
-      }
+    if (!isSupabaseConfigured || !supabase) {
+      setErrorMsg('La gestion est désactivée tant que Supabase Auth n’est pas configuré.');
       return;
     }
 
-    const correctPassword =
-      import.meta.env.VITE_ADMIN_PASSWORD || RESTAURANT_CONFIG.admin.defaultPassword;
-    if (password === correctPassword) {
-      setIsAuthenticated(true);
-      setErrorMsg('');
-    } else {
-      setErrorMsg('Mot de passe incorrect.');
+    setSubmitting(true);
+    try {
+      const { error } = await supabase.auth.signInWithPassword({
+        email: email.trim(),
+        password
+      });
+      if (error) {
+        setErrorMsg('E-mail ou mot de passe administrateur incorrect.');
+      } else {
+        setIsAuthenticated(true);
+        setPassword('');
+      }
+    } catch {
+      setErrorMsg('Impossible de joindre Supabase Auth.');
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -101,24 +93,30 @@ export default function AdminModal({ isOpen, onClose }) {
           </div>
         </div>
 
-        {!isAuthenticated ? (
+        {isAuthenticated ? (
+          <AdminDashboardView />
+        ) : !isSupabaseConfigured || !supabase ? (
+          <div className="max-w-lg mx-auto py-10 text-center space-y-3">
+            <p className="font-semibold text-foreground">Gestion indisponible</p>
+            <p className="text-sm text-muted-foreground">
+              Supabase Auth n’est pas configuré. Aucun mot de passe de secours n’est embarqué dans le site.
+              Contactez le restaurant par WhatsApp pour toute demande urgente.
+            </p>
+          </div>
+        ) : (
           <form onSubmit={handleLogin} className="max-w-sm mx-auto py-10 text-center space-y-4">
             <p className="text-sm text-muted-foreground">
-              {isSupabaseConfigured
-                ? 'Connectez-vous avec votre compte gérant pour modifier le menu, les images, les contacts et consulter les réservations.'
-                : 'Veuillez saisir le mot de passe restaurateur pour accéder à la gestion du site et aux réservations.'}
+              Connectez-vous avec votre compte gérant pour modifier le site et consulter les demandes.
             </p>
 
-            {isSupabaseConfigured && (
-              <input
-                type="email"
-                required
-                placeholder="E-mail gérant..."
-                value={email}
-                onChange={e => setEmail(e.target.value)}
-                className="w-full rounded-2xl border border-border bg-background px-5 py-3 text-center text-sm text-foreground focus:border-primary focus:outline-none"
-              />
-            )}
+            <input
+              type="email"
+              required
+              placeholder="E-mail gérant..."
+              value={email}
+              onChange={e => setEmail(e.target.value)}
+              className="w-full rounded-2xl border border-border bg-background px-5 py-3 text-center text-sm text-foreground focus:border-primary focus:outline-none"
+            />
 
             <input
               type="password"
@@ -139,8 +137,6 @@ export default function AdminModal({ isOpen, onClose }) {
               {submitting ? 'Connexion...' : "Déverrouiller l'accès"}
             </button>
           </form>
-        ) : (
-          <AdminDashboardView />
         )}
       </div>
     </div>

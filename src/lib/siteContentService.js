@@ -48,7 +48,7 @@ export const DEFAULT_SITE_SETTINGS = {
   },
   hero: {
     image: '/images/facade_jeep.jpg',
-    googleScoreText: '4,1 sur Google',
+    googleScoreText: '',
     titlePart1: 'Le feu des grillades,',
     titlePart2: 'la fraîcheur des fruits.',
     subtitle:
@@ -174,7 +174,6 @@ export async function fetchSiteContent() {
 
 export async function persistSiteSettings(nextSettings) {
   const merged = mergeSettings(DEFAULT_SITE_SETTINGS, nextSettings);
-  saveLocalSettings(merged);
 
   if (isSupabaseConfigured && supabase) {
     const { error } = await supabase
@@ -188,8 +187,15 @@ export async function persistSiteSettings(nextSettings) {
         { onConflict: 'id' }
       );
     if (error) throw new Error(error.message || 'Erreur lors de la sauvegarde Supabase.');
+    saveLocalSettings(merged);
+    return merged;
   }
 
+  if (import.meta.env.PROD) {
+    throw new Error('Supabase n’est pas configuré. Les modifications ne peuvent pas être partagées en production.');
+  }
+
+  saveLocalSettings(merged);
   return merged;
 }
 
@@ -219,6 +225,10 @@ export async function upsertMenuItem(item) {
     return data || payload;
   }
 
+  if (import.meta.env.PROD) {
+    throw new Error('Supabase n’est pas configuré. Le menu ne peut pas être modifié en production.');
+  }
+
   const current = getLocalMenuItems();
   const exists = current.some(m => m.id === payload.id);
   const updated = exists
@@ -232,6 +242,8 @@ export async function removeMenuItem(id) {
   if (isSupabaseConfigured && supabase) {
     const { error } = await supabase.from('menu_items').delete().eq('id', id);
     if (error) throw new Error(error.message || 'Erreur lors de la suppression du plat.');
+  } else if (import.meta.env.PROD) {
+    throw new Error('Supabase n’est pas configuré. Le menu ne peut pas être modifié en production.');
   }
 
   const current = getLocalMenuItems();
@@ -241,6 +253,9 @@ export async function removeMenuItem(id) {
 
 export async function seedDefaultMenuToSupabase() {
   if (!isSupabaseConfigured || !supabase) {
+    if (import.meta.env.PROD) {
+      throw new Error('Supabase n’est pas configuré. Le menu par défaut ne peut pas être synchronisé en production.');
+    }
     saveLocalMenuItems(DEFAULT_MENU_ITEMS);
     return DEFAULT_MENU_ITEMS;
   }

@@ -1,18 +1,27 @@
 import React, { useEffect } from 'react';
-import confetti from 'canvas-confetti';
 import { CheckCircle2, MessageCircle, QrCode, X } from 'lucide-react';
 import { generateWhatsAppConfirmationLink } from '../../lib/reservationService';
 
 export default function ReservationSuccessModal({ reservation, onClose, onOpenPass }) {
   useEffect(() => {
-    try {
-      confetti({
-        particleCount: 90,
-        spread: 80,
-        origin: { y: 0.6 }
-      });
-    } catch (e) {}
-  }, []);
+    if (!reservation) return undefined;
+
+    let cancelled = false;
+    import('canvas-confetti')
+      .then(({ default: confetti }) => {
+        if (cancelled) return;
+        confetti({
+          particleCount: 90,
+          spread: 80,
+          origin: { y: 0.6 }
+        });
+      })
+      .catch(err => console.error("Impossible d'afficher l'animation de confirmation.", err));
+
+    return () => {
+      cancelled = true;
+    };
+  }, [reservation]);
 
   if (!reservation) return null;
 
@@ -32,9 +41,9 @@ export default function ReservationSuccessModal({ reservation, onClose, onOpenPa
           <CheckCircle2 className="size-12" />
         </div>
 
-        <h3 className="font-serif text-3xl font-extrabold text-foreground">Table Confirmée !</h3>
+        <h3 className="font-serif text-3xl font-extrabold text-foreground">Demande envoyée</h3>
         <p className="mt-2 text-sm text-muted-foreground">
-          Votre réservation a été enregistrée avec succès. Voici votre numéro de table :
+          Votre demande a été enregistrée. Elle reste en attente jusqu’à confirmation de disponibilité par le restaurant.
         </p>
 
         <div className="my-6">
@@ -51,14 +60,11 @@ export default function ReservationSuccessModal({ reservation, onClose, onOpenPa
             className="flex items-center justify-center gap-2 w-full rounded-2xl bg-[#25d366] py-4 text-sm font-bold text-white shadow-xl hover:opacity-95"
           >
             <MessageCircle className="size-5" />
-            <span>Envoyer la confirmation sur WhatsApp</span>
+            <span>Envoyer ma demande sur WhatsApp</span>
           </a>
 
           <button
-            onClick={() => {
-              onClose();
-              onOpenPass();
-            }}
+            onClick={onOpenPass}
             className="flex items-center justify-center gap-2 w-full rounded-2xl bg-secondary border border-border py-4 text-sm font-bold text-foreground hover:border-primary"
           >
             <QrCode className="size-5 text-primary" />

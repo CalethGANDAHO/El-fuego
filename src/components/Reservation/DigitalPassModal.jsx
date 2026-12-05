@@ -1,5 +1,4 @@
 import React, { useEffect, useRef } from 'react';
-import QRCode from 'qrcode';
 import { X } from 'lucide-react';
 import { formatDateFr } from '../../lib/utils';
 import { RESTAURANT_CONFIG } from '../../data/restaurant.config';
@@ -18,16 +17,20 @@ export default function DigitalPassModal({ reservation, onClose }) {
         personnes: reservation.personnes
       });
 
-      QRCode.toCanvas(canvasRef.current, qrData, {
-        width: 170,
-        margin: 1,
-        color: {
-          dark: '#140d09',
-          light: '#ffffff'
-        }
-      }, err => {
-        if (err) console.error(err);
-      });
+      import('qrcode')
+        .then(({ default: QRCode }) => {
+          QRCode.toCanvas(canvasRef.current, qrData, {
+            width: 170,
+            margin: 1,
+            color: {
+              dark: '#140d09',
+              light: '#ffffff'
+            }
+          }, err => {
+            if (err) console.error(err);
+          });
+        })
+        .catch(err => console.error('Impossible de générer le QR code du pass.', err));
     }
   }, [reservation]);
 
@@ -52,17 +55,17 @@ export default function DigitalPassModal({ reservation, onClose }) {
           {/* En-tête Billet */}
           <div className="flex items-center justify-between border-b border-white/15 pb-4 mb-6 [transform:translateZ(20px)]">
             <div>
-              <span className="text-[10px] uppercase tracking-widest text-primary font-bold">Pass Digital VIP</span>
+            <span className="text-[10px] uppercase tracking-widest text-primary font-bold">Récapitulatif de demande</span>
               <h3 className="font-serif text-xl font-bold">{RESTAURANT_CONFIG.identity.name}</h3>
             </div>
-            <span className="rounded-full bg-emerald-500/20 border border-emerald-500/40 px-3 py-1 text-[10px] font-extrabold uppercase text-emerald-400">
-              Confirmé
+            <span className="rounded-full bg-amber-500/20 border border-amber-500/40 px-3 py-1 text-[10px] font-extrabold uppercase text-amber-300">
+              En attente
             </span>
           </div>
 
           {/* Référence */}
           <div className="text-center mb-6 [transform:translateZ(30px)]">
-            <span className="text-[10px] uppercase tracking-widest text-muted-foreground block mb-1">Code de table</span>
+            <span className="text-[10px] uppercase tracking-widest text-muted-foreground block mb-1">Référence de demande</span>
             <span className="font-mono text-2xl font-black tracking-widest text-gold bg-black/50 border border-gold/40 px-5 py-2 rounded-xl inline-block shadow-xl">
               {reservation.reference}
             </span>
@@ -94,7 +97,7 @@ export default function DigitalPassModal({ reservation, onClose }) {
           </div>
 
           <div className="mt-6 text-center text-[11px] text-white/60 [transform:translateZ(10px)]">
-            ⚠️ <em>Table retenue 15 minutes. Faites une capture d'écran pour l'accueil.</em>
+            ⚠️ <em>Ce récapitulatif ne confirme pas la disponibilité d’une table. Attendez la réponse du restaurant.</em>
           </div>
 
           <button

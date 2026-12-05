@@ -43,8 +43,5 @@ export const RESTAURANT_CONFIG = {
     "Dîner romantique en amoureux",
     "Match sur grand écran",
     "Événement familial / Réunion de groupe"
-  ],
-  admin: {
-    defaultPassword: "fuego2026"
-  }
+  ]
 };

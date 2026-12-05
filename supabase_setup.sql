@@ -56,7 +56,7 @@ CREATE TABLE IF NOT EXISTS public.reservations (
     nom VARCHAR(150) NOT NULL,
     telephone VARCHAR(50) NOT NULL,
     email VARCHAR(150),
-    statut VARCHAR(20) DEFAULT 'CONFIRME' CHECK (statut IN ('CONFIRME', 'ANNULE', 'HONORE', 'NO_SHOW')),
+    statut VARCHAR(20) DEFAULT 'EN_ATTENTE' CHECK (statut IN ('EN_ATTENTE', 'CONFIRME', 'ANNULE', 'HONORE', 'NO_SHOW')),
     created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
 );
 
@@ -139,7 +139,7 @@ CREATE POLICY "Création publique de réservations"
 ON public.reservations FOR INSERT
 TO anon, authenticated
 WITH CHECK (
-    statut = 'CONFIRME'
+    statut = 'EN_ATTENTE'
     AND personnes BETWEEN 1 AND 30
     AND (demandes_speciales IS NULL OR char_length(demandes_speciales) <= 1000)
 );
@@ -289,7 +289,7 @@ BEGIN
   UPDATE public.reservations
   SET statut = 'ANNULE'
   WHERE reference = v_ref
-    AND statut = 'CONFIRME';
+    AND statut IN ('EN_ATTENTE', 'CONFIRME');
 
   RETURN FOUND;
 END;
