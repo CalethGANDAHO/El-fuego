@@ -15,6 +15,7 @@ export default function VideosSection() {
   const { t } = useLanguage();
   const { settings } = useSiteContent();
   const instagramUrl = settings?.contact?.instagramUrl || 'https://instagram.com';
+  const tiktokUrl = 'https://www.tiktok.com/@e.l.fuego?is_from_webapp=1&sender_device=pc';
 
   // Catalogue complet ; par défaut on n'affiche que la sélection du gérant
   const allVideos = settings?.videos || [];
@@ -96,7 +97,7 @@ export default function VideosSection() {
         ))}
       </div>
 
-      {/* Actions : révéler tout le catalogue + renvoi vers Instagram */}
+      {/* Actions : révéler le catalogue et suivre El Fuego sur les réseaux */}
       <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
         {hasMore && (
           <button
@@ -118,6 +119,18 @@ export default function VideosSection() {
         >
           <InstagramIcon className="size-4" />
           <span>{t('videosInstagram')}</span>
+        </a>
+
+        <a
+          href={tiktokUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3 text-sm font-bold text-foreground shadow-lg transition duration-300 hover:scale-[1.03] hover:bg-muted"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4 fill-current">
+            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.36V2h-3.4v13.67a2.9 2.9 0 0 1-2.9 2.9 2.9 2.9 0 1 1 2.9-2.9c0-.22-.03-.43-.07-.63V11.6a6.3 6.3 0 1 0 3.47 5.63V9.7a8.2 8.2 0 0 0 4.8 1.54V7.85a4.8 4.8 0 0 1-1.03-.16Z" />
+          </svg>
+          <span>{t('videosTikTok')}</span>
         </a>
       </div>
 
