@@ -2,20 +2,27 @@ import React from 'react';
 import { Flame, Sparkles } from 'lucide-react';
 import TiltCard from './common/TiltCard';
 import { useLanguage } from '../context/LanguageContext';
+import { AccordionGroup } from './Collapsible/AccordionGroup';
+import AccordionItem from './Collapsible/AccordionItem';
 
 export default function TwoBrands() {
   const { t } = useLanguage();
 
   return (
     <section className="relative mx-auto max-w-7xl px-5 py-24 sm:px-8">
-      <div className="text-center max-w-3xl mx-auto mb-16">
-        <span className="text-xs font-bold uppercase tracking-widest text-primary">{t('twoBrandsEyebrow')}</span>
-        <h2 className="mt-2 font-serif text-3xl sm:text-5xl font-extrabold text-foreground">{t('twoBrandsTitle')}</h2>
-        <p className="mt-4 text-muted-foreground text-base">
-          {t('twoBrandsDesc')}
-        </p>
-      </div>
-
+      {/* PHASE 7 : la section devient un panneau dépliable. L'en-tête reprend le
+          sur-titre, le titre et la description d'origine (clés de traduction
+          existantes). Le contenu reste monté en permanence, donc les cartes et
+          leurs animations continuent de fonctionner à chaque ouverture. */}
+      <AccordionGroup>
+        <AccordionItem
+          id="enseignes"
+          eyebrow={t('twoBrandsEyebrow')}
+          title={t('twoBrandsTitle')}
+          description={t('twoBrandsDesc')}
+          icon={Flame}
+          niveauTitre={2}
+        >
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {/* El Fuego 3D Tilt Card */}
         <TiltCard maxTilt={8} className="glass rounded-[2rem] border border-primary/25 overflow-hidden">
@@ -63,6 +70,8 @@ export default function TwoBrands() {
           </div>
         </TiltCard>
       </div>
+        </AccordionItem>
+      </AccordionGroup>
     </section>
   );
 }
