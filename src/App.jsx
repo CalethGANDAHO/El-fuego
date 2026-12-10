@@ -19,6 +19,8 @@ import FloatingWhatsApp from './components/FloatingWhatsApp';
 import Marquee from './components/Marquee';
 import TableBuilder from './components/TableBuilder';
 import RotatingPlate from './components/RotatingPlate';
+import MenuBook from './components/MenuBook';
+import IntroLoader from './components/IntroLoader';
 import { useSiteAnimations } from './lib/animations';
 
 const AdminModal = lazy(() => import('./components/AdminDashboard/AdminModal'));
@@ -41,6 +43,9 @@ export default function App() {
       <SiteContentProvider>
         <VibeProvider>
           <div className="min-h-screen overflow-x-hidden bg-background text-foreground transition-colors duration-400">
+          {/* Écran d'introduction (Phase 5) — se retire tout seul, jamais bloquant */}
+          <IntroLoader />
+
           {/* Navigation avec Mode Jour/Nuit & Multilingue (FR, EN, YO) */}
           <Navbar onOpenAdmin={() => setIsAdminOpen(true)} />
 
@@ -59,6 +64,9 @@ export default function App() {
 
             {/* 3. Menu avec cartes 3D interactives */}
             <Menu onSelectDishForReservation={handleSelectDishForReservation} />
+
+            {/* 3bis. Carte en livre 3D (Phase 5) — section nouvelle, le menu ci-dessus reste inchangé */}
+            <MenuBook />
 
             {/* 4. Bon de commande en direct WhatsApp */}
             <OrderSection />
