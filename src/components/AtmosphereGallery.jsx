@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { X, ZoomIn } from 'lucide-react';
-import TiltCard from './common/TiltCard';
+import { X } from 'lucide-react';
+import GalleryAccordion from './GalleryAccordion';
+import BeforeAfterSlider from './BeforeAfterSlider';
 import { useSiteContent } from '../context/SiteContentContext';
 
 export default function AtmosphereGallery() {
@@ -18,27 +19,38 @@ export default function AtmosphereGallery() {
         </p>
       </div>
 
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
-        {galleryImages.map(item => (
-          <div key={item.id} onClick={() => setSelectedImage(item)}>
-            <TiltCard maxTilt={12} className="aspect-square overflow-hidden rounded-2xl border border-border/80 cursor-pointer shadow-lg group">
-              <div className="relative h-full w-full [transform-style:preserve-3d]">
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
-                  loading="lazy"
-                />
-                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white [transform:translateZ(20px)]">
-                  <ZoomIn className="size-8 text-primary drop-shadow-lg" />
-                </div>
-                <span className="absolute bottom-3 left-3 rounded-full bg-black/75 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-md shadow-lg [transform:translateZ(25px)]">
-                  {item.title}
-                </span>
-              </div>
-            </TiltCard>
-          </div>
-        ))}
+      {/* PHASE 2 : galerie en accordéon (remplace l'ancienne grille).
+          Un clic ouvre la même visionneuse plein écran qu'avant. */}
+      <GalleryAccordion images={galleryImages} onOpen={setSelectedImage} />
+
+      {/* PHASE 2 : curseur avant / après.
+          Les deux photos existent déjà dans le site : terrasse de jour et
+          devanture illuminée de nuit. Aucune image n'a été inventée. */}
+      <div className="mt-16">
+        <div className="text-center max-w-3xl mx-auto mb-8">
+          <h3 className="font-serif text-2xl sm:text-3xl font-bold text-foreground">
+            Le même lieu, du jour à la nuit
+          </h3>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Faites glisser la poignée pour comparer la terrasse en journée et la devanture illuminée le soir.
+          </p>
+        </div>
+
+        <BeforeAfterSlider
+          imageAvant="/images/facade_jeep.jpg"
+          imageApres="/images/facade_night.jpg"
+          titreAvant="De jour"
+          titreApres="Le soir"
+          altAvant="Terrasse en bois El Fuego à Cotonou en journée, avec la Jeep décorative"
+          altApres="Facade du restaurant El Fuego illuminée à Cotonou le soir"
+        />
+
+        {/* TODO IMAGE : une deuxième comparaison est prévue (salle de jour /
+            salle illuminée le soir). Les deux photos correspondantes n'existent
+            pas encore. Déposez-les dans public/images (par exemple
+            interior_day.jpg et interior_night.jpg), puis dupliquez le bloc
+            <BeforeAfterSlider> ci-dessus en remplaçant les noms de fichiers.
+            Rien n'a été inventé à la place. */}
       </div>
 
       {/* Lightbox Modal */}

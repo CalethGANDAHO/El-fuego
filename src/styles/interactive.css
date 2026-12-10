@@ -1,0 +1,206 @@
+/* =========================================================================
+   PHASES 2 → 5 — Styles des nouveaux blocs interactifs
+   Fichier NOUVEAU. Aucun style existant n'est modifié.
+   ========================================================================= */
+
+/* =========================================================================
+   PHASE 2 · A · Galerie accordéon
+   Bureau : panneaux côte à côte, le panneau survolé s'élargit.
+   Mobile : panneaux empilés, le panneau touché s'agrandit en hauteur.
+   ========================================================================= */
+.galerie-accordeon {
+  display: flex;
+  gap: 0.75rem;
+  height: 26rem;
+}
+
+.galerie-accordeon__panneau {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgb(var(--border));
+  border-radius: 1.25rem;
+  background: rgb(var(--secondary));
+  cursor: pointer;
+  padding: 0;
+  /* Seule propriété animée non transformée du site : l'élargissement.
+     Sur 6 panneaux le coût est négligeable. */
+  transition: flex-grow 0.5s ease;
+}
+
+.galerie-accordeon__panneau.est-actif {
+  flex-grow: 3.2;
+}
+
+.galerie-accordeon__image {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.galerie-accordeon__panneau.est-actif .galerie-accordeon__image {
+  transform: scale(1.07);
+}
+
+.galerie-accordeon__voile {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.05) 55%, rgba(0, 0, 0, 0.25) 100%);
+  opacity: 0.85;
+  transition: opacity 0.5s ease;
+}
+
+.galerie-accordeon__panneau.est-actif .galerie-accordeon__voile {
+  opacity: 1;
+}
+
+.galerie-accordeon__titre {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: left;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+}
+
+.galerie-accordeon__loupe {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  color: rgb(var(--primary));
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.galerie-accordeon__panneau.est-actif .galerie-accordeon__loupe {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Mobile : on empile et on joue sur la hauteur */
+@media (max-width: 767px) {
+  .galerie-accordeon {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .galerie-accordeon__panneau {
+    flex: none;
+    height: 8.5rem;
+    width: 100%;
+    transition: height 0.45s ease;
+  }
+
+  .galerie-accordeon__panneau.est-actif {
+    height: 17rem;
+  }
+}
+
+/* =========================================================================
+   PHASE 2 · B · Curseur avant / après
+   Le voile est découpé avec clip-path : aucune propriété de mise en page
+   n'est animée, l'effet reste fluide même sur un téléphone modeste.
+   ========================================================================= */
+.avant-apres {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  border: 1px solid rgb(var(--border));
+  background: rgb(var(--secondary));
+  touch-action: pan-y; /* le glissement vertical de la page reste possible */
+  cursor: ew-resize;
+  user-select: none;
+}
+
+.avant-apres__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avant-apres__superposition {
+  position: absolute;
+  inset: 0;
+  will-change: clip-path;
+}
+
+.avant-apres__poignee {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgb(var(--primary));
+  transform: translateX(-1px);
+  box-shadow: 0 0 12px rgba(232, 72, 12, 0.7);
+}
+
+.avant-apres__bouton {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.75rem;
+  width: 2.75rem;
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
+  border: 2px solid #ffffff;
+  background: rgb(var(--primary));
+  color: #ffffff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+
+.avant-apres__etiquette {
+  position: absolute;
+  top: 0.9rem;
+  border-radius: 9999px;
+  background: rgba(0, 0, 0, 0.72);
+  padding: 0.3rem 0.85rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffffff;
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+}
+
+.avant-apres__etiquette--gauche {
+  left: 0.9rem;
+}
+
+.avant-apres__etiquette--droite {
+  right: 0.9rem;
+}
+
+/* Curseur clavier : invisible mais utilisable au clavier */
+.avant-apres__clavier {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2rem;
+  opacity: 0;
+  cursor: ew-resize;
+}
+
+.avant-apres:focus-within {
+  outline: 2px solid rgb(var(--primary));
+  outline-offset: 3px;
+}
