@@ -17,6 +17,7 @@ import Footer from './components/Footer';
 import MobileBottomNav from './components/MobileBottomNav';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
 import Marquee from './components/Marquee';
+import TableBuilder from './components/TableBuilder';
 import { useSiteAnimations } from './lib/animations';
 
 const AdminModal = lazy(() => import('./components/AdminDashboard/AdminModal'));
@@ -60,6 +61,9 @@ export default function App() {
 
             {/* 5. Module de réservation simplifié avec redirection WhatsApp */}
             <ReservationSection preselectedDish={preselectedDish} />
+
+            {/* 5bis. Compose ta table (Phase 3) : illustration + demande WhatsApp */}
+            <TableBuilder />
 
             {/* 6. Vidéos en direct des cuisines */}
             <VideosSection />
