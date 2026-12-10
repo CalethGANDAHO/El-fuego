@@ -446,24 +446,41 @@
 }
 
 .livre__page--actif {
+  z-index: 3;
   transform: rotateY(0deg) translateZ(0);
   opacity: 1;
 }
 
 .livre__page--suivant {
+  z-index: 2;
   transform: rotateY(-16deg) translateZ(-40px) translateX(3%);
   opacity: 0.5;
 }
 
 .livre__page--precedent {
+  z-index: 1;
   transform: rotateY(16deg) translateZ(-40px) translateX(-3%);
   opacity: 0.35;
 }
 
 .livre__page--derriere {
+  z-index: 0;
   transform: rotateY(0deg) translateZ(-120px);
   opacity: 0;
   pointer-events: none;
+}
+
+/* Seule la page affichée montre son contenu. Les pages voisines ne sont
+   plus que des tranches décoratives (des « feuilles » vides) : ainsi aucun
+   texte ne vient se superposer à la page qu'on lit. */
+.livre__entete,
+.livre__liste {
+  transition: opacity 0.4s ease;
+}
+
+.livre__page:not(.livre__page--actif) .livre__entete,
+.livre__page:not(.livre__page--actif) .livre__liste {
+  opacity: 0;
 }
 
 .livre__entete {
