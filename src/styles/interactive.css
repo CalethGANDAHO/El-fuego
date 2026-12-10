@@ -736,4 +736,65 @@ main section[id] {
   }
 }
 
+/* =========================================================================
+   PHASE 4bis · Bouton central du plateau tournant
+   « Voir plus » révèle la carte en images, qui reste sinon masquée : cela
+   évite de présenter deux fois la même sélection de plats sur la page.
+   ========================================================================= */
+.plateau__bouton {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 5;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 1.05rem 1.6rem;
+  border: 2px solid rgba(255, 255, 255, 0.28);
+  border-radius: 9999px;
+  background: rgb(var(--primary));
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 14px 45px -14px rgba(232, 72, 12, 0.95);
+  transition: transform 0.3s var(--ease-lux), box-shadow 0.3s var(--ease-lux);
+}
+
+.plateau__bouton:hover {
+  transform: translate(-50%, -50%) scale(1.06);
+  box-shadow: 0 18px 55px -14px rgba(232, 72, 12, 1);
+}
+
+.plateau__bouton:focus-visible {
+  outline: 2px solid rgb(var(--foreground));
+  outline-offset: 4px;
+}
+
+.plateau__bouton-icone {
+  transition: transform 0.3s var(--ease-lux);
+}
+
+.plateau__bouton[aria-expanded='true'] .plateau__bouton-icone {
+  transform: rotate(180deg);
+}
+
+/* Petits téléphones : on réduit le bouton pour qu'il laisse respirer la roue. */
+@media (max-width: 400px) {
+  .plateau__bouton {
+    padding: 0.8rem 1.15rem;
+    font-size: 0.82rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plateau__bouton,
+  .plateau__bouton-icone {
+    transition: none;
+  }
+}
+
 

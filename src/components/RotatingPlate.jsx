@@ -14,8 +14,11 @@ import { useSiteContent } from '../context/SiteContentContext';
  *
  * Si GSAP n'est pas disponible ou si le visiteur a demandé moins
  * d'animations, la roue s'affiche simplement à l'arrêt : tout reste lisible.
+ *
+ * Au centre, un bouton « Voir plus » révèle la carte en images (section
+ * Menu) : cela évite d'afficher deux fois les mêmes plats sur la page.
  */
-export default function RotatingPlate() {
+export default function RotatingPlate({ ouvert = false, onToggle }) {
   const { menuItems } = useSiteContent();
   const sectionRef = useRef(null);
   const disqueRef = useRef(null);
@@ -82,6 +85,30 @@ export default function RotatingPlate() {
       </div>
 
       <div className="plateau">
+        <button
+          type="button"
+          className="plateau__bouton"
+          onClick={onToggle}
+          aria-expanded={ouvert}
+          aria-controls="menu"
+        >
+          <span>{ouvert ? 'Voir moins' : 'Voir plus'}</span>
+          <svg
+            className="plateau__bouton-icone"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </button>
+
         <div
           className="plateau__disque"
           ref={disqueRef}
@@ -105,7 +132,7 @@ export default function RotatingPlate() {
       </div>
 
       <p className="mt-10 text-center text-xs text-muted-foreground">
-        La carte complète et les prix se trouvent dans la section Menu.
+        Touchez « Voir plus » pour afficher la carte complète et les prix.
       </p>
     </section>
   );

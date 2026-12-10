@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useState } from 'react';
+import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { VibeProvider } from './context/VibeContext';
 import { LanguageProvider } from './context/LanguageContext';
 import { SiteContentProvider } from './context/SiteContentContext';
@@ -28,9 +28,41 @@ const AdminModal = lazy(() => import('./components/AdminDashboard/AdminModal'));
 export default function App() {
   const [isAdminOpen, setIsAdminOpen] = useState(false);
   const [preselectedDish, setPreselectedDish] = useState(null);
+  // PHASE 4bis : la carte en images reste masquée tant que le visiteur n'a pas
+  // cliqué sur « Voir plus », au centre du plateau tournant. Cela évite
+  // d'afficher deux fois les mêmes plats sur la même page.
+  const [menuOuvert, setMenuOuvert] = useState(false);
+  const premierRendu = useRef(true);
 
   // PHASE 1 : scroll fluide (Lenis) + apparitions des sections au scroll.
   useSiteAnimations();
+
+  // Après un clic sur « Voir plus », la page s'allonge : on recale les
+  // positions d'animation, puis on amène le visiteur sur la bonne section.
+  // On ne défile jamais au premier affichage de la page.
+  useEffect(() => {
+    if (premierRendu.current) {
+      premierRendu.current = false;
+      return;
+    }
+    window.ScrollTrigger?.refresh?.();
+    const cible = document.getElementById(menuOuvert ? 'menu' : 'plateau');
+    if (cible) cible.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [menuOuvert]);
+
+  // Les liens de navigation « Menu » (barre du haut, barre mobile) doivent
+  // aussi ouvrir la carte : sinon ils pointeraient vers une section masquée.
+  useEffect(() => {
+    const ouvrirSiLienMenu = (evenement) => {
+      const lien =
+        evenement.target instanceof Element
+          ? evenement.target.closest('a[href="#menu"]')
+          : null;
+      if (lien) setMenuOuvert(true);
+    };
+    document.addEventListener('click', ouvrirSiLienMenu);
+    return () => document.removeEventListener('click', ouvrirSiLienMenu);
+  }, []);
 
   const handleSelectDishForReservation = (dish) => {
     setPreselectedDish(dish);
@@ -53,8 +85,12 @@ export default function App() {
             {/* 1. Hero plein écran avec photo 3D vivante */}
             <Hero />
 
-            {/* 1bis. Plateau tournant piloté par le scroll (Phase 4) */}
-            <RotatingPlate />
+            {/* 1bis. Plateau tournant piloté par le scroll (Phase 4).
+                Son bouton central « Voir plus » révèle la carte en images. */}
+            <RotatingPlate
+              ouvert={menuOuvert}
+              onToggle={() => setMenuOuvert((precedent) => !precedent)}
+            />
 
             {/* 2. Présentation des 2 enseignes (El Fuego & Exoti'K) */}
             <TwoBrands />
@@ -62,8 +98,11 @@ export default function App() {
             {/* 2bis. Bandeau défilant (Phase 1) */}
             <Marquee />
 
-            {/* 3. Menu avec cartes 3D interactives */}
-            <Menu onSelectDishForReservation={handleSelectDishForReservation} />
+            {/* 3. Menu avec cartes 3D interactives.
+                Affiché seulement après un clic sur « Voir plus » du plateau. */}
+            {menuOuvert && (
+              <Menu onSelectDishForReservation={handleSelectDishForReservation} />
+            )}
 
             {/* 3bis. Carte en livre 3D (Phase 5) — section nouvelle, le menu ci-dessus reste inchangé */}
             <MenuBook />
