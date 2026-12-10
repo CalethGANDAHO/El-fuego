@@ -95,7 +95,7 @@ export default function RotatingPlate() {
             >
               <div className="plateau__contenu">
                 <span className="plateau__medaillon">
-                  <img src={plat.image} alt={plat.name} loading="lazy" draggable="false" />
+                  <img src={plat.image} alt={plat.name} loading="lazy" decoding="async" draggable="false" />
                 </span>
                 <span className="plateau__nom">{plat.name}</span>
               </div>

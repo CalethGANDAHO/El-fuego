@@ -95,6 +95,7 @@ export default function MenuBook() {
                           alt={plat.name}
                           className="livre__photo"
                           loading="lazy"
+                          decoding="async"
                         />
                       )}
                       <div className="livre__texte">

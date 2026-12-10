@@ -75,6 +75,7 @@ export default function BeforeAfterSlider({
         alt={altApres}
         className="avant-apres__image"
         loading="lazy"
+        decoding="async"
         draggable="false"
       />
 
@@ -88,6 +89,7 @@ export default function BeforeAfterSlider({
           alt={altAvant}
           className="avant-apres__image"
           loading="lazy"
+          decoding="async"
           draggable="false"
         />
       </div>

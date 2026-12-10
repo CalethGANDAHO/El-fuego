@@ -36,6 +36,7 @@ export default function GalleryAccordion({ images = [], onOpen }) {
             alt={item.title}
             className="galerie-accordeon__image"
             loading="lazy"
+            decoding="async"
           />
           <span className="galerie-accordeon__voile" aria-hidden="true" />
           <span className="galerie-accordeon__loupe" aria-hidden="true">

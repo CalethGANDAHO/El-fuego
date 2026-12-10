@@ -609,4 +609,114 @@
   }
 }
 
+/* =========================================================================
+   PHASE 6 · A · Accessibilité
+   - Anneaux de focus visibles sur tous les nouveaux éléments cliquables.
+   - Les pages du livre non affichées ne captent plus ni le clic ni le clavier.
+   - Décalage d'ancrage : un lien vers #section ne passe plus sous la barre
+     de navigation (utile quand JavaScript est indisponible).
+   ========================================================================= */
+.galerie-accordeon__panneau:focus-visible,
+.livre__fleche:focus-visible,
+.livre__point:focus-visible {
+  outline: 2px solid rgb(var(--primary));
+  outline-offset: 3px;
+}
+
+.livre__page:not(.livre__page--actif) {
+  pointer-events: none;
+}
+
+main section[id] {
+  scroll-margin-top: 6rem;
+}
+
+/* =========================================================================
+   PHASE 6 · B · Mouvement réduit
+   Toutes les transitions et décors animés des nouveaux blocs sont neutralisés
+   pour les visiteurs qui demandent moins d'animation. Le contenu reste
+   entièrement lisible : on ne cache jamais rien.
+   ========================================================================= */
+@media (prefers-reduced-motion: reduce) {
+  .galerie-accordeon__panneau,
+  .galerie-accordeon__image,
+  .galerie-accordeon__voile,
+  .galerie-accordeon__loupe,
+  .livre__page,
+  .livre__fleche,
+  .livre__point {
+    transition: none;
+  }
+
+  .plateau__disque,
+  .avant-apres__superposition {
+    will-change: auto;
+  }
+
+  .galerie-accordeon__panneau.est-actif .galerie-accordeon__image {
+    transform: none;
+  }
+}
+
+/* =========================================================================
+   PHASE 6 · C · Finitions responsive
+   Trois largeurs de référence : téléphone (≈ 375 px), tablette (768 px),
+   grand écran (1280 px et plus).
+   ========================================================================= */
+
+/* Petits téléphones : on resserre tout pour éviter le débordement. */
+@media (max-width: 400px) {
+  .galerie-accordeon__panneau {
+    height: 7.5rem;
+  }
+
+  .galerie-accordeon__panneau.est-actif {
+    height: 15rem;
+  }
+
+  .galerie-accordeon__titre {
+    font-size: 0.72rem;
+  }
+
+  .plateau {
+    --rayon: 104;
+    height: 20rem;
+  }
+
+  .livre__pile {
+    height: 24rem;
+  }
+
+  .livre__page {
+    padding: 0.85rem;
+    border-radius: 1.15rem;
+  }
+
+  .livre__categorie {
+    font-size: 1.15rem;
+  }
+}
+
+/* Tablettes : on profite de la largeur sans passer aux dimensions bureau. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .plateau {
+    --rayon: 150;
+  }
+
+  .livre__pile {
+    height: 30rem;
+  }
+}
+
+/* Grands écrans : les blocs respirent davantage. */
+@media (min-width: 1280px) {
+  .galerie-accordeon {
+    height: 30rem;
+  }
+
+  .livre__pile {
+    height: 34rem;
+  }
+}
+
 
