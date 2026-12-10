@@ -204,3 +204,113 @@
   outline: 2px solid rgb(var(--primary));
   outline-offset: 3px;
 }
+
+/* =========================================================================
+   PHASE 4 · Plateau tournant piloté par le scroll
+   La rotation est portée par la variable --rotation (animée par GSAP).
+   Les variables --angle et --rayon placent les plats en cercle.
+   ========================================================================= */
+.plateau {
+  --rayon: 175;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 27rem;
+}
+
+.plateau__disque {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  max-width: 36rem;
+  transform: rotate(calc(var(--rotation, 0) * 1deg));
+  will-change: transform;
+}
+
+/* Plateau central décoratif, purement visuel */
+.plateau__disque::before {
+  content: '';
+  position: absolute;
+  inset: 26%;
+  border-radius: 9999px;
+  border: 1px dashed rgb(var(--border));
+  background: radial-gradient(circle at 50% 50%, rgba(232, 72, 12, 0.12), transparent 70%);
+}
+
+.plateau__emplacement {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform: rotate(calc(var(--angle) * 1deg)) translateY(calc(var(--rayon) * -1px));
+}
+
+/* Contre-rotation : le plat et son nom restent toujours droits */
+.plateau__contenu {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  width: 8rem;
+  margin-left: -4rem;
+  margin-top: -3.3rem;
+  transform: rotate(calc((var(--angle) + var(--rotation, 0)) * -1deg));
+}
+
+.plateau__medaillon {
+  display: block;
+  height: 5.5rem;
+  width: 5.5rem;
+  overflow: hidden;
+  border-radius: 9999px;
+  border: 2px solid rgb(var(--primary));
+  background: rgb(var(--secondary));
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+.plateau__medaillon img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+.plateau__nom {
+  max-width: 8rem;
+  overflow: hidden;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: rgb(var(--foreground));
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+}
+
+@media (max-width: 767px) {
+  .plateau {
+    --rayon: 118;
+    height: 22rem;
+  }
+
+  .plateau__medaillon {
+    height: 4.25rem;
+    width: 4.25rem;
+  }
+
+  .plateau__contenu {
+    width: 6.5rem;
+    margin-left: -3.25rem;
+    margin-top: -2.6rem;
+  }
+
+  .plateau__nom {
+    max-width: 6.5rem;
+    font-size: 0.62rem;
+  }
+}
+

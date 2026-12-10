@@ -18,6 +18,7 @@ import MobileBottomNav from './components/MobileBottomNav';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
 import Marquee from './components/Marquee';
 import TableBuilder from './components/TableBuilder';
+import RotatingPlate from './components/RotatingPlate';
 import { useSiteAnimations } from './lib/animations';
 
 const AdminModal = lazy(() => import('./components/AdminDashboard/AdminModal'));
@@ -46,6 +47,9 @@ export default function App() {
           <main>
             {/* 1. Hero plein écran avec photo 3D vivante */}
             <Hero />
+
+            {/* 1bis. Plateau tournant piloté par le scroll (Phase 4) */}
+            <RotatingPlate />
 
             {/* 2. Présentation des 2 enseignes (El Fuego & Exoti'K) */}
             <TwoBrands />
