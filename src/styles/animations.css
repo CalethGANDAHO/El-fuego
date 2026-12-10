@@ -1,0 +1,120 @@
+/* =========================================================================
+   PHASE 1 — Animations d'ambiance
+   Fichier NOUVEAU (aucun style existant n'est modifié).
+
+   Règle de sécurité importante :
+   ce fichier ne cache JAMAIS du contenu tout seul. L'état de départ des
+   apparitions est posé uniquement par GSAP, en JavaScript. Donc si GSAP ne
+   charge pas ou si JavaScript est désactivé, tout le contenu reste visible.
+   ========================================================================= */
+
+/* -------------------------------------------------------------------------
+   1) Correctifs Lenis (scroll fluide)
+   Le site a déjà la classe Tailwind "scroll-smooth" sur <html>. Lenis
+   recommande de neutraliser ce "scroll-behavior: smooth" natif, sinon les
+   deux systèmes de défilement se combattent.
+   ------------------------------------------------------------------------- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* -------------------------------------------------------------------------
+   2) Bandeaux défilants (marquee)
+   Le contenu est écrit deux fois dans le HTML : la piste contient donc deux
+   groupes identiques, et l'animation déplace la piste de exactement -50 %.
+   Résultat : la boucle est invisible et sans à-coup.
+   ------------------------------------------------------------------------- */
+.marquee {
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+  padding-block: 0.85rem;
+  background: rgb(var(--primary));
+  color: #ffffff;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  user-select: none;
+}
+
+/* Variante « texte en contour » : pas de fond, lettres creuses */
+.marquee--outline {
+  background: transparent;
+  color: transparent;
+  padding-block: 1.5rem;
+  border-color: rgb(var(--border));
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll var(--marquee-duration, 34s) linear infinite;
+  will-change: transform;
+}
+
+/* Vitesse un peu plus lente sur grand écran, plus rapide sur mobile */
+@media (max-width: 640px) {
+  .marquee__track {
+    --marquee-duration: 22s;
+  }
+}
+
+.marquee--reverse .marquee__track {
+  animation-direction: reverse;
+}
+
+/* Chaque groupe = une copie complète de la liste (largeurs identiques) */
+.marquee__group {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+
+.marquee__item {
+  margin-right: 2.75rem;
+  font-family: var(--font-display-family);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Variante contour : très gros texte creux de couleur primaire */
+.marquee--outline .marquee__item {
+  font-size: clamp(2rem, 7vw, 5rem);
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  -webkit-text-stroke: 1.5px rgb(var(--primary));
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* -------------------------------------------------------------------------
+   3) Mouvement réduit
+   Les personnes qui demandent moins d'animation n'ont AUCUN bandeau animé.
+   Le JavaScript, lui, désactive aussi toutes les apparitions au scroll.
+   ------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track {
+    animation: none;
+  }
+}

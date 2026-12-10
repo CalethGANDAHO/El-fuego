@@ -1,0 +1,722 @@
+/* =========================================================================
+   PHASES 2 → 5 — Styles des nouveaux blocs interactifs
+   Fichier NOUVEAU. Aucun style existant n'est modifié.
+   ========================================================================= */
+
+/* =========================================================================
+   PHASE 2 · A · Galerie accordéon
+   Bureau : panneaux côte à côte, le panneau survolé s'élargit.
+   Mobile : panneaux empilés, le panneau touché s'agrandit en hauteur.
+   ========================================================================= */
+.galerie-accordeon {
+  display: flex;
+  gap: 0.75rem;
+  height: 26rem;
+}
+
+.galerie-accordeon__panneau {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgb(var(--border));
+  border-radius: 1.25rem;
+  background: rgb(var(--secondary));
+  cursor: pointer;
+  padding: 0;
+  /* Seule propriété animée non transformée du site : l'élargissement.
+     Sur 6 panneaux le coût est négligeable. */
+  transition: flex-grow 0.5s ease;
+}
+
+.galerie-accordeon__panneau.est-actif {
+  flex-grow: 3.2;
+}
+
+.galerie-accordeon__image {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.galerie-accordeon__panneau.est-actif .galerie-accordeon__image {
+  transform: scale(1.07);
+}
+
+.galerie-accordeon__voile {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.05) 55%, rgba(0, 0, 0, 0.25) 100%);
+  opacity: 0.85;
+  transition: opacity 0.5s ease;
+}
+
+.galerie-accordeon__panneau.est-actif .galerie-accordeon__voile {
+  opacity: 1;
+}
+
+.galerie-accordeon__titre {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: left;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+}
+
+.galerie-accordeon__loupe {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  color: rgb(var(--primary));
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.galerie-accordeon__panneau.est-actif .galerie-accordeon__loupe {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Mobile : on empile et on joue sur la hauteur */
+@media (max-width: 767px) {
+  .galerie-accordeon {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .galerie-accordeon__panneau {
+    flex: none;
+    height: 8.5rem;
+    width: 100%;
+    transition: height 0.45s ease;
+  }
+
+  .galerie-accordeon__panneau.est-actif {
+    height: 17rem;
+  }
+}
+
+/* =========================================================================
+   PHASE 2 · B · Curseur avant / après
+   Le voile est découpé avec clip-path : aucune propriété de mise en page
+   n'est animée, l'effet reste fluide même sur un téléphone modeste.
+   ========================================================================= */
+.avant-apres {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  border: 1px solid rgb(var(--border));
+  background: rgb(var(--secondary));
+  touch-action: pan-y; /* le glissement vertical de la page reste possible */
+  cursor: ew-resize;
+  user-select: none;
+}
+
+.avant-apres__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avant-apres__superposition {
+  position: absolute;
+  inset: 0;
+  will-change: clip-path;
+}
+
+.avant-apres__poignee {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgb(var(--primary));
+  transform: translateX(-1px);
+  box-shadow: 0 0 12px rgba(232, 72, 12, 0.7);
+}
+
+.avant-apres__bouton {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.75rem;
+  width: 2.75rem;
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
+  border: 2px solid #ffffff;
+  background: rgb(var(--primary));
+  color: #ffffff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+
+.avant-apres__etiquette {
+  position: absolute;
+  top: 0.9rem;
+  border-radius: 9999px;
+  background: rgba(0, 0, 0, 0.72);
+  padding: 0.3rem 0.85rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffffff;
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+}
+
+.avant-apres__etiquette--gauche {
+  left: 0.9rem;
+}
+
+.avant-apres__etiquette--droite {
+  right: 0.9rem;
+}
+
+/* Curseur clavier : invisible mais utilisable au clavier */
+.avant-apres__clavier {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2rem;
+  opacity: 0;
+  cursor: ew-resize;
+}
+
+.avant-apres:focus-within {
+  outline: 2px solid rgb(var(--primary));
+  outline-offset: 3px;
+}
+
+/* =========================================================================
+   PHASE 4 · Plateau tournant piloté par le scroll
+   La rotation est portée par la variable --rotation (animée par GSAP).
+   Les variables --angle et --rayon placent les plats en cercle.
+   ========================================================================= */
+.plateau {
+  --rayon: 175;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 27rem;
+}
+
+.plateau__disque {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  max-width: 36rem;
+  transform: rotate(calc(var(--rotation, 0) * 1deg));
+  will-change: transform;
+}
+
+/* Plateau central décoratif, purement visuel */
+.plateau__disque::before {
+  content: '';
+  position: absolute;
+  inset: 26%;
+  border-radius: 9999px;
+  border: 1px dashed rgb(var(--border));
+  background: radial-gradient(circle at 50% 50%, rgba(232, 72, 12, 0.12), transparent 70%);
+}
+
+.plateau__emplacement {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform: rotate(calc(var(--angle) * 1deg)) translateY(calc(var(--rayon) * -1px));
+}
+
+/* Contre-rotation : le plat et son nom restent toujours droits */
+.plateau__contenu {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  width: 8rem;
+  margin-left: -4rem;
+  margin-top: -3.3rem;
+  transform: rotate(calc((var(--angle) + var(--rotation, 0)) * -1deg));
+}
+
+.plateau__medaillon {
+  display: block;
+  height: 5.5rem;
+  width: 5.5rem;
+  overflow: hidden;
+  border-radius: 9999px;
+  border: 2px solid rgb(var(--primary));
+  background: rgb(var(--secondary));
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+.plateau__medaillon img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+.plateau__nom {
+  max-width: 8rem;
+  overflow: hidden;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: rgb(var(--foreground));
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+}
+
+@media (max-width: 767px) {
+  .plateau {
+    --rayon: 118;
+    height: 22rem;
+  }
+
+  .plateau__medaillon {
+    height: 4.25rem;
+    width: 4.25rem;
+  }
+
+  .plateau__contenu {
+    width: 6.5rem;
+    margin-left: -3.25rem;
+    margin-top: -2.6rem;
+  }
+
+  .plateau__nom {
+    max-width: 6.5rem;
+    font-size: 0.62rem;
+  }
+}
+
+/* =========================================================================
+   PHASE 5 · A · Écran d'introduction
+   ========================================================================= */
+.intro-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(var(--background));
+  transition: opacity 0.55s ease;
+}
+
+.intro-loader.est-parti {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.intro-loader__contenu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.intro-loader__sous {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgb(var(--primary));
+}
+
+.intro-loader__marque {
+  font-family: var(--font-display-family);
+  font-size: clamp(1.6rem, 5vw, 2.6rem);
+  font-weight: 800;
+  color: rgb(var(--foreground));
+}
+
+.intro-loader__barre {
+  position: relative;
+  margin-top: 0.6rem;
+  height: 3px;
+  width: 6rem;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: rgb(var(--border));
+}
+
+.intro-loader__barre::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgb(var(--primary));
+  transform-origin: left center;
+  animation: intro-charge 1.1s ease-in-out infinite;
+}
+
+@keyframes intro-charge {
+  0% {
+    transform: scaleX(0);
+  }
+  50% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(0.15);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-loader {
+    transition: none;
+  }
+
+  .intro-loader__barre::after {
+    animation: none;
+    transform: scaleX(1);
+  }
+}
+
+/* =========================================================================
+   PHASE 5 · B · Carte en livre 3D
+   Les pages sont empilées en perspective : tourner une page fait glisser
+   la pile. Seules transform et opacity sont animées.
+   ========================================================================= */
+.livre {
+  position: relative;
+  perspective: 1800px;
+}
+
+.livre:focus-visible {
+  outline: 2px solid rgb(var(--primary));
+  outline-offset: 8px;
+  border-radius: 1.5rem;
+}
+
+.livre__pile {
+  position: relative;
+  height: 32rem;
+}
+
+.livre__page {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 1.5rem;
+  border: 1px solid rgb(var(--border));
+  border-radius: 1.5rem;
+  background: rgb(var(--card));
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.85);
+  transform-origin: left center;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.65s ease;
+}
+
+/* Tranche du livre, purement décorative */
+.livre__page::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 14px;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.5), transparent);
+  pointer-events: none;
+}
+
+.livre__page--actif {
+  transform: rotateY(0deg) translateZ(0);
+  opacity: 1;
+}
+
+.livre__page--suivant {
+  transform: rotateY(-16deg) translateZ(-40px) translateX(3%);
+  opacity: 0.5;
+}
+
+.livre__page--precedent {
+  transform: rotateY(16deg) translateZ(-40px) translateX(-3%);
+  opacity: 0.35;
+}
+
+.livre__page--derriere {
+  transform: rotateY(0deg) translateZ(-120px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.livre__entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid rgb(var(--border));
+}
+
+.livre__categorie {
+  font-family: var(--font-display-family);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: rgb(var(--foreground));
+}
+
+.livre__compteur {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: rgb(var(--muted-foreground));
+}
+
+.livre__liste {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+}
+
+.livre__plat {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.7rem;
+  border-radius: 1rem;
+  background: rgb(var(--secondary));
+}
+
+.livre__photo {
+  height: 3.25rem;
+  width: 3.25rem;
+  flex: none;
+  border-radius: 0.75rem;
+  object-fit: cover;
+}
+
+.livre__texte {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.livre__nom {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: rgb(var(--foreground));
+}
+
+.livre__description {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 0.72rem;
+  color: rgb(var(--muted-foreground));
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.livre__prix {
+  flex: none;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: rgb(var(--primary));
+}
+
+.livre__commandes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.livre__fleche {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.75rem;
+  width: 2.75rem;
+  border: 1px solid rgb(var(--border));
+  border-radius: 9999px;
+  background: rgb(var(--card));
+  color: rgb(var(--foreground));
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.livre__fleche:hover {
+  transform: translateY(-2px);
+  border-color: rgb(var(--primary));
+}
+
+.livre__point {
+  height: 0.5rem;
+  width: 0.5rem;
+  border-radius: 9999px;
+  background: rgb(var(--border));
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.livre__point.est-actif {
+  background: rgb(var(--primary));
+  transform: scale(1.4);
+}
+
+@media (max-width: 767px) {
+  .livre__pile {
+    height: 26rem;
+  }
+
+  .livre__page {
+    padding: 1rem;
+  }
+
+  .livre__page--suivant {
+    transform: rotateY(-10deg) translateZ(-30px) translateX(2%);
+    opacity: 0.45;
+  }
+
+  .livre__page--precedent {
+    transform: rotateY(10deg) translateZ(-30px) translateX(-2%);
+    opacity: 0.3;
+  }
+
+  .livre__photo {
+    height: 2.75rem;
+    width: 2.75rem;
+  }
+}
+
+/* =========================================================================
+   PHASE 6 · A · Accessibilité
+   - Anneaux de focus visibles sur tous les nouveaux éléments cliquables.
+   - Les pages du livre non affichées ne captent plus ni le clic ni le clavier.
+   - Décalage d'ancrage : un lien vers #section ne passe plus sous la barre
+     de navigation (utile quand JavaScript est indisponible).
+   ========================================================================= */
+.galerie-accordeon__panneau:focus-visible,
+.livre__fleche:focus-visible,
+.livre__point:focus-visible {
+  outline: 2px solid rgb(var(--primary));
+  outline-offset: 3px;
+}
+
+.livre__page:not(.livre__page--actif) {
+  pointer-events: none;
+}
+
+main section[id] {
+  scroll-margin-top: 6rem;
+}
+
+/* =========================================================================
+   PHASE 6 · B · Mouvement réduit
+   Toutes les transitions et décors animés des nouveaux blocs sont neutralisés
+   pour les visiteurs qui demandent moins d'animation. Le contenu reste
+   entièrement lisible : on ne cache jamais rien.
+   ========================================================================= */
+@media (prefers-reduced-motion: reduce) {
+  .galerie-accordeon__panneau,
+  .galerie-accordeon__image,
+  .galerie-accordeon__voile,
+  .galerie-accordeon__loupe,
+  .livre__page,
+  .livre__fleche,
+  .livre__point {
+    transition: none;
+  }
+
+  .plateau__disque,
+  .avant-apres__superposition {
+    will-change: auto;
+  }
+
+  .galerie-accordeon__panneau.est-actif .galerie-accordeon__image {
+    transform: none;
+  }
+}
+
+/* =========================================================================
+   PHASE 6 · C · Finitions responsive
+   Trois largeurs de référence : téléphone (≈ 375 px), tablette (768 px),
+   grand écran (1280 px et plus).
+   ========================================================================= */
+
+/* Petits téléphones : on resserre tout pour éviter le débordement. */
+@media (max-width: 400px) {
+  .galerie-accordeon__panneau {
+    height: 7.5rem;
+  }
+
+  .galerie-accordeon__panneau.est-actif {
+    height: 15rem;
+  }
+
+  .galerie-accordeon__titre {
+    font-size: 0.72rem;
+  }
+
+  .plateau {
+    --rayon: 104;
+    height: 20rem;
+  }
+
+  .livre__pile {
+    height: 24rem;
+  }
+
+  .livre__page {
+    padding: 0.85rem;
+    border-radius: 1.15rem;
+  }
+
+  .livre__categorie {
+    font-size: 1.15rem;
+  }
+}
+
+/* Tablettes : on profite de la largeur sans passer aux dimensions bureau. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .plateau {
+    --rayon: 150;
+  }
+
+  .livre__pile {
+    height: 30rem;
+  }
+}
+
+/* Grands écrans : les blocs respirent davantage. */
+@media (min-width: 1280px) {
+  .galerie-accordeon {
+    height: 30rem;
+  }
+
+  .livre__pile {
+    height: 34rem;
+  }
+}
+
+

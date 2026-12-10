@@ -61,7 +61,7 @@ export default function AdminModal({ isOpen, onClose }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/90 backdrop-blur-md animate-fade-in">
-      <div className="relative w-full max-w-5xl max-h-[92vh] overflow-y-auto rounded-[2rem] border border-border bg-card p-5 sm:p-8 text-foreground shadow-2xl">
+      <div data-lenis-prevent className="relative w-full max-w-5xl max-h-[92vh] overflow-y-auto rounded-[2rem] border border-border bg-card p-5 sm:p-8 text-foreground shadow-2xl">
         <div className="absolute top-5 right-5 flex items-center gap-2">
           {isAuthenticated && (
             <button

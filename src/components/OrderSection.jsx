@@ -82,7 +82,7 @@ export default function OrderSection() {
             <ShoppingBag className="size-5 text-primary" /> {t('orderSelectDishes')}
           </h3>
 
-          <div className="space-y-6 max-h-[500px] overflow-y-auto pr-2 no-scrollbar">
+          <div data-lenis-prevent className="space-y-6 max-h-[500px] overflow-y-auto pr-2 no-scrollbar">
             {orderGroups.map((grp, idx) => (
               <div key={idx}>
                 <h4 className="text-xs font-bold uppercase tracking-wider text-gold mb-3">{grp.category}</h4>
