@@ -16,12 +16,17 @@ import LocationAccess from './components/LocationAccess';
 import Footer from './components/Footer';
 import MobileBottomNav from './components/MobileBottomNav';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
+import Marquee from './components/Marquee';
+import { useSiteAnimations } from './lib/animations';
 
 const AdminModal = lazy(() => import('./components/AdminDashboard/AdminModal'));
 
 export default function App() {
   const [isAdminOpen, setIsAdminOpen] = useState(false);
   const [preselectedDish, setPreselectedDish] = useState(null);
+
+  // PHASE 1 : scroll fluide (Lenis) + apparitions des sections au scroll.
+  useSiteAnimations();
 
   const handleSelectDishForReservation = (dish) => {
     setPreselectedDish(dish);
@@ -43,6 +48,9 @@ export default function App() {
 
             {/* 2. Présentation des 2 enseignes (El Fuego & Exoti'K) */}
             <TwoBrands />
+
+            {/* 2bis. Bandeau défilant (Phase 1) */}
+            <Marquee />
 
             {/* 3. Menu avec cartes 3D interactives */}
             <Menu onSelectDishForReservation={handleSelectDishForReservation} />
@@ -67,6 +75,9 @@ export default function App() {
 
             {/* 10. Horaires & Carte interactive Google Maps */}
             <LocationAccess />
+
+            {/* 10bis. Bandeau défilant en contour (Phase 1) */}
+            <Marquee variant="outline" reverse />
           </main>
 
           {/* Pied de page */}
