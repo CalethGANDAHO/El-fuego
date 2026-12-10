@@ -797,4 +797,298 @@ main section[id] {
   }
 }
 
+/* =========================================================================
+   PHASE 7 · Sections dépliables (accordéon)
+   Trois sections existantes (Commande directe, Jour/Nuit, Compose ta table)
+   deviennent des panneaux pliables pour raccourcir la page. On n'invente
+   aucune couleur : uniquement les variables du thème (jour ET nuit).
+   L'ouverture est animée en CSS pur (grid 0fr → 1fr), jamais en JS.
+   ========================================================================= */
+
+.accordeon {
+  width: 100%;
+  /* L'en-tête ne doit jamais se retrouver sous la barre de navigation fixe
+     quand on défile vers la section par une ancre. */
+  scroll-margin-top: 6rem;
+}
+
+/* L'en-tête est un vrai bouton. Le niveau de titre qui l'entoure ne doit
+   ajouter ni marge ni style propre. */
+.accordeon__titre-conteneur {
+  margin: 0;
+  font: inherit;
+}
+
+.accordeon__entete {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 56px; /* zone de clic confortable sur mobile */
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid rgb(var(--border));
+  border-radius: 1.5rem; /* même rayon que les cartes du site */
+  background: rgb(var(--card));
+  color: rgb(var(--foreground));
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    border-color 0.3s var(--ease-lux),
+    background-color 0.3s var(--ease-lux),
+    transform 0.3s var(--ease-lux),
+    box-shadow 0.3s var(--ease-lux);
+}
+
+/* Survol : bordure d'accent, léger relief et décalage de 1 px vers le haut. */
+.accordeon__entete:hover {
+  border-color: rgb(var(--primary));
+  transform: translateY(-1px);
+  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.55);
+}
+
+/* Panneau ouvert : bordure d'accent plus marquée et fond légèrement teinté. */
+.accordeon[data-ouvert='true'] .accordeon__entete {
+  border-color: rgb(var(--primary) / 0.75);
+  background: rgb(var(--secondary));
+}
+
+/* Fine barre d'accent verticale à gauche, qui s'allonge à l'ouverture. */
+.accordeon__entete::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 3px;
+  height: 0;
+  border-radius: 9999px;
+  background: rgb(var(--primary));
+  transform: translateY(-50%);
+  transition: height 0.45s var(--ease-lux);
+}
+
+.accordeon[data-ouvert='true'] .accordeon__entete::before {
+  height: 62%;
+}
+
+.accordeon__entete:focus-visible {
+  outline: 2px solid rgb(var(--primary));
+  outline-offset: 3px;
+}
+
+/* Badge circulaire de l'icône */
+.accordeon__badge {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid rgb(var(--primary) / 0.28);
+  border-radius: 9999px;
+  background: rgb(var(--primary) / 0.12);
+  color: rgb(var(--primary));
+  transition:
+    background-color 0.3s var(--ease-lux),
+    color 0.3s var(--ease-lux),
+    transform 0.3s var(--ease-lux);
+}
+
+.accordeon__entete:hover .accordeon__badge {
+  transform: scale(1.05);
+}
+
+.accordeon[data-ouvert='true'] .accordeon__badge {
+  background: rgb(var(--primary));
+  color: #ffffff;
+}
+
+.accordeon__textes {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.accordeon__sur-titre {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgb(var(--primary));
+}
+
+.accordeon__titre {
+  font-family: var(--font-display-family);
+  font-size: clamp(1.35rem, 1.05rem + 1.3vw, 2rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: rgb(var(--foreground));
+  overflow-wrap: break-word;
+}
+
+.accordeon__description {
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: rgb(var(--muted-foreground));
+}
+
+/* Partie droite : libellé « Ouvrir / Fermer » + chevron circulaire. */
+.accordeon__action {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.6rem;
+  color: rgb(var(--primary));
+}
+
+.accordeon__libelle {
+  display: none; /* masqué sur mobile, affiché à partir des écrans moyens */
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.accordeon__chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid rgb(var(--primary) / 0.35);
+  border-radius: 9999px;
+  background: rgb(var(--primary) / 0.08);
+  color: rgb(var(--primary));
+  transition:
+    transform 0.4s var(--ease-lux),
+    background-color 0.3s var(--ease-lux),
+    color 0.3s var(--ease-lux);
+}
+
+.accordeon[data-ouvert='true'] .accordeon__chevron {
+  transform: rotate(180deg);
+  background: rgb(var(--primary));
+  color: #ffffff;
+}
+
+/* -------------------------------------------------------------------------
+   Animation d'ouverture : grille 0fr → 1fr (100 % CSS, aucun calcul de
+   hauteur en JS). Le contenu reste dans le DOM en permanence.
+   ------------------------------------------------------------------------- */
+.accordeon__panneau {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 300ms;
+}
+
+.accordeon[data-ouvert='true'] .accordeon__panneau {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition:
+    grid-template-rows 450ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s;
+}
+
+/* Enfant direct du conteneur en grille : indispensable pour que 0fr puisse
+   réellement refermer le panneau. */
+.accordeon__contenu {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.accordeon__interieur {
+  padding-top: 1.75rem;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease;
+}
+
+.accordeon[data-ouvert='true'] .accordeon__interieur {
+  opacity: 1;
+  transform: translateY(0);
+  /* Petit retard à l'ouverture : le fondu suit le déploiement. */
+  transition:
+    opacity 320ms ease 110ms,
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1) 110ms;
+}
+
+/* -------------------------------------------------------------------------
+   Mouvement réduit : ouverture instantanée, aucune transition.
+   ------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .accordeon__entete,
+  .accordeon__entete::before,
+  .accordeon__badge,
+  .accordeon__chevron,
+  .accordeon__panneau,
+  .accordeon__interieur,
+  /* Les règles d'état ouvert sont plus spécifiques : on les neutralise aussi. */
+  .accordeon[data-ouvert='true'] .accordeon__panneau,
+  .accordeon[data-ouvert='true'] .accordeon__interieur {
+    transition: none;
+  }
+
+  .accordeon__entete:hover {
+    transform: none;
+  }
+
+  .accordeon__interieur {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Responsive : trois largeurs de référence (375 / 768 / 1280 px).
+   ------------------------------------------------------------------------- */
+
+/* Téléphones : on resserre l'en-tête pour laisser respirer le texte. */
+@media (max-width: 480px) {
+  .accordeon__entete {
+    gap: 0.75rem;
+    padding: 1rem 1.05rem;
+  }
+
+  .accordeon__badge {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .accordeon__chevron {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  /* Description limitée à deux lignes pour garder un en-tête compact. */
+  .accordeon__description {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+/* Écrans moyens et plus : on affiche le libellé « Ouvrir / Fermer ». */
+@media (min-width: 768px) {
+  .accordeon__libelle {
+    display: inline-block;
+  }
+}
+
+/* Grands écrans : l'en-tête respire davantage. */
+@media (min-width: 1280px) {
+  .accordeon__entete {
+    gap: 1.25rem;
+    padding: 1.35rem 1.6rem;
+  }
+}
+
 

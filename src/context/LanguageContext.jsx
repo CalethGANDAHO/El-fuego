@@ -65,6 +65,10 @@ export const TRANSLATIONS = {
     orderSubmit: "Envoyer sur WhatsApp",
     orderCallAlt: "Ou commander directement par appel",
 
+    // Sections dépliables (accordéon)
+    accOuvrir: "Ouvrir",
+    accFermer: "Fermer",
+
     // Reservation
     resEyebrow: "Système de Réservation Simplifié & WhatsApp",
     resStep1Title: "1. Date, Couverts & Heure",
@@ -170,6 +174,10 @@ export const TRANSLATIONS = {
     orderSubmit: "Send on WhatsApp",
     orderCallAlt: "Or order directly by phone call",
 
+    // Sections dépliables (accordéon)
+    accOuvrir: "Open",
+    accFermer: "Close",
+
     // Reservation
     resEyebrow: "Streamlined Booking & WhatsApp",
     resStep1Title: "1. Date, Guests & Time",
@@ -274,6 +282,12 @@ export const TRANSLATIONS = {
     orderNotes: "Àkíyèsí pàtàkì (bí o bá fẹ́)",
     orderSubmit: "Fi ránṣẹ́ sí WhatsApp",
     orderCallAlt: "Tàbí pè wá lórí fóònù",
+
+    // Sections dépliables (accordéon)
+    // TODO YORÙBÁ : traduction à confirmer par un locuteur natif.
+    // Repli prudent : « Ṣí » (ouvrir) et « Pa » (fermer, au sens de clore).
+    accOuvrir: "Ṣí",
+    accFermer: "Pa",
 
     // Reservation
     resEyebrow: "Ètò Ìfipamọ́ Tábìlì & WhatsApp",

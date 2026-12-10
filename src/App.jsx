@@ -22,6 +22,7 @@ import RotatingPlate from './components/RotatingPlate';
 import MenuBook from './components/MenuBook';
 import IntroLoader from './components/IntroLoader';
 import { useSiteAnimations } from './lib/animations';
+import { useAccordionAnchors } from './components/Collapsible/AccordionGroup';
 
 const AdminModal = lazy(() => import('./components/AdminDashboard/AdminModal'));
 
@@ -36,6 +37,10 @@ export default function App() {
 
   // PHASE 1 : scroll fluide (Lenis) + apparitions des sections au scroll.
   useSiteAnimations();
+
+  // Sections dépliables : les liens (navigation, barre mobile, Hero) et le hash
+  // de l'URL ouvrent le bon panneau avant le défilement vers sa section.
+  useAccordionAnchors();
 
   // Après un clic sur « Voir plus », la page s'allonge : on recale les
   // positions d'animation, puis on amène le visiteur sur la bonne section.

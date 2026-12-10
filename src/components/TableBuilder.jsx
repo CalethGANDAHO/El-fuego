@@ -1,8 +1,10 @@
 import React, { useMemo, useState } from 'react';
-import { Users, Sun, Snowflake, Wine, Sparkles, Send } from 'lucide-react';
+import { Users, Sun, Snowflake, Wine, Sparkles, Send, UtensilsCrossed } from 'lucide-react';
 import { OCCASIONS } from '../lib/reservationService';
 import { RESTAURANT_CONFIG } from '../data/restaurant.config';
 import { useSiteContent } from '../context/SiteContentContext';
+import { AccordionGroup } from './Collapsible/AccordionGroup';
+import AccordionItem from './Collapsible/AccordionItem';
 
 /**
  * PHASE 3 — Configurateur « Compose ta table ».
@@ -96,20 +98,19 @@ export default function TableBuilder() {
 
   return (
     <section id="composer" className="relative mx-auto max-w-7xl px-5 py-24 sm:px-8">
-      <div className="text-center max-w-3xl mx-auto mb-12">
-        <span className="text-xs font-bold uppercase tracking-widest text-primary">
-          Votre table
-        </span>
-        <h2 className="mt-2 font-serif text-3xl sm:text-5xl font-extrabold text-foreground">
-          Compose ta table
-        </h2>
-        <p className="mt-3 text-muted-foreground text-base">
-          Choisissez la taille de votre tablée et l'ambiance souhaitée, puis envoyez votre demande
-          directement sur WhatsApp.
-        </p>
-      </div>
-
-      <div className="glass grid grid-cols-1 lg:grid-cols-2 gap-10 rounded-[2.5rem] border border-primary/20 bg-background/90 p-6 sm:p-10 shadow-2xl">
+      {/* PHASE 7 : la section devient un panneau dépliable. Le sur-titre, le
+          titre et la description sont repris tels quels depuis la version
+          précédente. Toute la logique WhatsApp ci-dessus reste inchangée. */}
+      <AccordionGroup>
+        <AccordionItem
+          id="composer"
+          eyebrow="Votre table"
+          title="Compose ta table"
+          description="Choisissez la taille de votre tablée et l'ambiance souhaitée, puis envoyez votre demande directement sur WhatsApp."
+          icon={UtensilsCrossed}
+          niveauTitre={2}
+        >
+          <div className="glass grid grid-cols-1 lg:grid-cols-2 gap-10 rounded-[2.5rem] border border-primary/20 bg-background/90 p-6 sm:p-10 shadow-2xl">
         {/* Aperçu visuel du plan de table */}
         <div className="flex flex-col items-center justify-center">
           <svg
@@ -265,7 +266,9 @@ export default function TableBuilder() {
             répond : rien n'est confirmé automatiquement.
           </p>
         </div>
-      </div>
+          </div>
+        </AccordionItem>
+      </AccordionGroup>
     </section>
   );
 }

@@ -2,6 +2,8 @@ import React, { useState, useMemo } from 'react';
 import { ShoppingBag, Plus, Minus, Send, PhoneCall } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useSiteContent } from '../context/SiteContentContext';
+import { AccordionGroup } from './Collapsible/AccordionGroup';
+import AccordionItem from './Collapsible/AccordionItem';
 
 export default function OrderSection() {
   const [quantities, setQuantities] = useState({});
@@ -67,14 +69,19 @@ export default function OrderSection() {
 
   return (
     <section id="commander" className="relative mx-auto max-w-7xl px-5 py-24 sm:px-8">
-      <div className="text-center max-w-3xl mx-auto mb-14">
-        <span className="text-xs font-bold uppercase tracking-widest text-primary">{t('orderEyebrow')}</span>
-        <h2 className="mt-2 font-serif text-3xl sm:text-5xl font-extrabold text-foreground">{t('orderTitle')}</h2>
-        <p className="mt-3 text-muted-foreground text-base">
-          {t('orderDesc')}
-        </p>
-      </div>
-
+      {/* PHASE 7 : la section devient un panneau dépliable. Le sur-titre, le
+          titre et la description sont repris tels quels (clés de traduction
+          existantes). Le contenu reste monté en permanence : le panier en
+          cours est donc conservé quand on referme puis rouvre le panneau. */}
+      <AccordionGroup>
+        <AccordionItem
+          id="commander"
+          eyebrow={t('orderEyebrow')}
+          title={t('orderTitle')}
+          description={t('orderDesc')}
+          icon={ShoppingBag}
+          niveauTitre={2}
+        >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Liste des Articles */}
         <div className="lg:col-span-7 glass rounded-3xl p-6 sm:p-8 border border-border">
@@ -234,6 +241,8 @@ export default function OrderSection() {
           </div>
         </div>
       </div>
+        </AccordionItem>
+      </AccordionGroup>
     </section>
   );
 }

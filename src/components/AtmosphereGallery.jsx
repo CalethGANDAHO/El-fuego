@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
-import { X } from 'lucide-react';
+import { X, SunMoon } from 'lucide-react';
 import GalleryAccordion from './GalleryAccordion';
 import BeforeAfterSlider from './BeforeAfterSlider';
 import { useSiteContent } from '../context/SiteContentContext';
+import { AccordionGroup } from './Collapsible/AccordionGroup';
+import AccordionItem from './Collapsible/AccordionItem';
 
 export default function AtmosphereGallery() {
   const [selectedImage, setSelectedImage] = useState(null);
@@ -23,19 +25,18 @@ export default function AtmosphereGallery() {
           Un clic ouvre la même visionneuse plein écran qu'avant. */}
       <GalleryAccordion images={galleryImages} onOpen={setSelectedImage} />
 
-      {/* PHASE 2 : curseur avant / après.
-          Les deux photos existent déjà dans le site : terrasse de jour et
-          devanture illuminée de nuit. Aucune image n'a été inventée. */}
+      {/* PHASE 7 : le comparateur jour / nuit devient un panneau dépliable.
+          Le titre et la description sont repris tels quels depuis la version
+          précédente de cette section. Aucun sur-titre n'est inventé. */}
       <div className="mt-16">
-        <div className="text-center max-w-3xl mx-auto mb-8">
-          <h3 className="font-serif text-2xl sm:text-3xl font-bold text-foreground">
-            Le même lieu, du jour à la nuit
-          </h3>
-          <p className="mt-2 text-sm text-muted-foreground">
-            Faites glisser la poignée pour comparer la terrasse en journée et la devanture illuminée le soir.
-          </p>
-        </div>
-
+        <AccordionGroup>
+          <AccordionItem
+            id="jour-nuit"
+            title="Le même lieu, du jour à la nuit"
+            description="Faites glisser la poignée pour comparer la terrasse en journée et la devanture illuminée le soir."
+            icon={SunMoon}
+            niveauTitre={2}
+          >
         <BeforeAfterSlider
           imageAvant="/images/facade_jeep.jpg"
           imageApres="/images/facade_night.jpg"
@@ -51,6 +52,8 @@ export default function AtmosphereGallery() {
             interior_day.jpg et interior_night.jpg), puis dupliquez le bloc
             <BeforeAfterSlider> ci-dessus en remplaçant les noms de fichiers.
             Rien n'a été inventé à la place. */}
+          </AccordionItem>
+        </AccordionGroup>
       </div>
 
       {/* Lightbox Modal */}

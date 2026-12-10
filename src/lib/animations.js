@@ -61,6 +61,11 @@ export function initSiteAnimations() {
     if (Lenis) {
       lenis = new Lenis({ duration: 1.1 });
 
+      // Lenis est exposé sur window pour que les sections dépliables puissent
+      // redemander un calcul de hauteur quand la page grandit ou rétrécit
+      // (ouverture / fermeture d'un panneau).
+      window.__lenis = lenis;
+
       // À chaque défilement Lenis, on prévient ScrollTrigger.
       const majScrollTrigger = () => ScrollTrigger.update();
       lenis.on('scroll', majScrollTrigger);
@@ -73,6 +78,7 @@ export function initSiteAnimations() {
       nettoyages.push(() => {
         gsap.ticker.remove(boucleLenis);
         gsap.ticker.lagSmoothing(500, 33);
+        window.__lenis = null;
         lenis.destroy();
       });
 
